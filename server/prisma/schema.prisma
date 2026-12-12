@@ -1,0 +1,97 @@
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id           Int           @id @default(autoincrement())
+  name         String
+  email        String        @unique
+  passwordHash String
+  createdAt    DateTime      @default(now())
+
+  applications Application[]
+  interviews   Interview[]
+  reminders    Reminder[]
+  resumes      Resume[]
+}
+
+model Application {
+  id         Int         @id @default(autoincrement())
+  userId     Int?
+  user       User?       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  company    String
+  role       String
+  type       String
+  status     String      @default("Applied")
+  date       String
+  notes      String      @default("")
+  createdAt  DateTime    @default(now())
+
+  interviews Interview[]
+  reminders  Reminder[]
+
+  @@index([userId])
+}
+
+model Interview {
+  id            Int         @id @default(autoincrement())
+  userId        Int?
+  user          User?       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  applicationId Int
+  application   Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+
+  round         String
+  date          String
+  time          String
+  type          String      @default("Online")
+  status        String      @default("Scheduled")
+  meetingLink   String      @default("")
+  notes         String      @default("")
+  createdAt     DateTime    @default(now())
+
+  @@index([userId])
+  @@index([applicationId])
+}
+
+model Reminder {
+  id            Int          @id @default(autoincrement())
+  userId        Int?
+  user          User?        @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  title         String
+  category      String       @default("Other")
+  date          String
+  time          String       @default("")
+  applicationId Int?
+  application   Application? @relation(fields: [applicationId], references: [id], onDelete: SetNull)
+  notes         String       @default("")
+  createdAt     DateTime     @default(now())
+
+  @@index([userId])
+  @@index([applicationId])
+}
+
+model Resume {
+  id           Int      @id @default(autoincrement())
+  userId       Int?
+  user         User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  title        String
+  version      String
+  targetRole   String
+  notes        String   @default("")
+  fileName     String
+  originalName String
+  fileUrl      String
+  createdAt    DateTime @default(now())
+
+  @@index([userId])
+}

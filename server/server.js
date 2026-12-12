@@ -1,0 +1,1170 @@
+require('dotenv').config()
+
+const express = require('express')
+const cors = require('cors')
+const multer = require('multer')
+const path = require('path')
+const fs = require('fs')
+const crypto = require('crypto')
+const bcrypt = require('bcryptjs')
+const jwt = require('jsonwebtoken')
+
+const { PrismaClient } = require('./generated/prisma')
+const { PrismaPg } = require('@prisma/adapter-pg')
+
+// ========================================
+// DATABASE CONNECTION
+// ========================================
+
+const adapter = new PrismaPg({
+  connectionString: process.env.DATABASE_URL
+})
+
+const prisma = new PrismaClient({ adapter })
+
+// ========================================
+// EXPRESS CONFIGURATION
+// ========================================
+
+const app = express()
+const PORT = 5000
+
+app.use(cors())
+app.use(express.json())
+
+// ========================================
+// UPLOAD FOLDER
+// ========================================
+
+const uploadFolder = path.join(__dirname, 'uploads')
+
+if (!fs.existsSync(uploadFolder)) {
+  fs.mkdirSync(uploadFolder, { recursive: true })
+}
+
+// IMPORTANT:
+// Do not expose the uploads folder using express.static.
+// Resume downloads are now protected by authentication.
+
+// ========================================
+// FILE UPLOAD CONFIGURATION
+// ========================================
+
+const storage = multer.diskStorage({
+  destination: (req, file, callback) => {
+    callback(null, uploadFolder)
+  },
+
+  filename: (req, file, callback) => {
+    const extension = path.extname(file.originalname).toLowerCase()
+    callback(null, `${crypto.randomUUID()}${extension}`)
+  }
+})
+
+const allowedExtensions = ['.pdf', '.doc', '.docx']
+
+const upload = multer({
+  storage,
+
+  limits: {
+    fileSize: 5 * 1024 * 1024
+  },
+
+  fileFilter: (req, file, callback) => {
+    const extension = path.extname(file.originalname).toLowerCase()
+
+    if (!allowedExtensions.includes(extension)) {
+      return callback(
+        new Error('Only PDF, DOC and DOCX files are allowed.')
+      )
+    }
+
+    callback(null, true)
+  }
+})
+
+// ========================================
+// HELPER FUNCTIONS
+// ========================================
+
+function asyncHandler(handler) {
+  return (req, res, next) => {
+    Promise.resolve(handler(req, res, next)).catch(next)
+  }
+}
+
+function getId(id) {
+  const parsedId = Number(id)
+
+  if (!Number.isInteger(parsedId) || parsedId <= 0) {
+    return null
+  }
+
+  return parsedId
+}
+
+function deleteUploadedFile(filename) {
+  if (!filename) return
+
+  const safeFilename = path.basename(filename)
+  const filePath = path.join(uploadFolder, safeFilename)
+
+  if (fs.existsSync(filePath)) {
+    fs.unlinkSync(filePath)
+  }
+}
+
+function formatInterview(interview) {
+  return {
+    id: interview.id,
+    applicationId: interview.applicationId,
+    company: interview.application.company,
+    role: interview.application.role,
+    round: interview.round,
+    date: interview.date,
+    time: interview.time,
+    type: interview.type,
+    status: interview.status,
+    meetingLink: interview.meetingLink,
+    notes: interview.notes
+  }
+}
+
+function formatReminder(reminder) {
+  return {
+    ...reminder,
+    applicationId: reminder.applicationId ?? ''
+  }
+}
+
+// ========================================
+// JWT AUTHENTICATION MIDDLEWARE
+// ========================================
+
+function authenticateToken(req, res, next) {
+  const authHeader = req.headers.authorization
+
+  if (!authHeader || !authHeader.startsWith('Bearer ')) {
+    return res.status(401).json({
+      message: 'Authentication required. Please log in.'
+    })
+  }
+
+  const token = authHeader.split(' ')[1]
+
+  if (!token) {
+    return res.status(401).json({
+      message: 'Authentication token missing.'
+    })
+  }
+
+  if (!process.env.JWT_SECRET) {
+    console.error('JWT_SECRET is not configured.')
+
+    return res.status(500).json({
+      message: 'Server authentication is not configured.'
+    })
+  }
+
+  jwt.verify(token, process.env.JWT_SECRET, (err, decoded) => {
+    if (err) {
+      return res.status(401).json({
+        message: 'Invalid or expired token. Please log in again.'
+      })
+    }
+
+    const userId = getId(decoded.userId)
+
+    if (!userId) {
+      return res.status(401).json({
+        message: 'Invalid authentication token.'
+      })
+    }
+
+    req.user = {
+      userId,
+      email: decoded.email
+    }
+
+    next()
+  })
+}
+
+// ========================================
+// HEALTH CHECK
+// ========================================
+
+app.get('/api/health', (req, res) => {
+  res.json({
+    message: 'CareerOS backend is running!',
+    status: 'OK'
+  })
+})
+
+// ========================================
+// AUTHENTICATION ROUTES
+// These routes are public.
+// ========================================
+
+// USER REGISTRATION
+
+app.post('/api/auth/register', asyncHandler(async (req, res) => {
+  const { name, email, password } = req.body
+
+  if (!name || !email || !password) {
+    return res.status(400).json({
+      message: 'Name, email and password are required.'
+    })
+  }
+
+  if (
+    typeof name !== 'string' ||
+    typeof email !== 'string' ||
+    typeof password !== 'string'
+  ) {
+    return res.status(400).json({
+      message: 'Invalid input.'
+    })
+  }
+
+  const normalizedName = name.trim()
+  const normalizedEmail = email.trim().toLowerCase()
+
+  if (!normalizedName) {
+    return res.status(400).json({
+      message: 'Name cannot be empty.'
+    })
+  }
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
+    return res.status(400).json({
+      message: 'Please enter a valid email address.'
+    })
+  }
+
+  if (password.length < 8) {
+    return res.status(400).json({
+      message: 'Password must contain at least 8 characters.'
+    })
+  }
+
+  if (!process.env.JWT_SECRET) {
+    throw new Error('JWT_SECRET is not configured.')
+  }
+
+  const existingUser = await prisma.user.findUnique({
+    where: {
+      email: normalizedEmail
+    }
+  })
+
+  if (existingUser) {
+    return res.status(409).json({
+      message: 'This email is already registered.'
+    })
+  }
+
+  const passwordHash = await bcrypt.hash(password, 12)
+
+  const user = await prisma.user.create({
+    data: {
+      name: normalizedName,
+      email: normalizedEmail,
+      passwordHash
+    }
+  })
+
+  const token = jwt.sign(
+    {
+      userId: user.id,
+      email: user.email
+    },
+    process.env.JWT_SECRET,
+    {
+      expiresIn: '1d'
+    }
+  )
+
+  res.status(201).json({
+    message: 'Registration successful!',
+    token,
+    user: {
+      id: user.id,
+      name: user.name,
+      email: user.email
+    }
+  })
+}))
+
+// USER LOGIN
+
+app.post('/api/auth/login', asyncHandler(async (req, res) => {
+  const { email, password } = req.body
+
+  if (!email || !password) {
+    return res.status(400).json({
+      message: 'Email and password are required.'
+    })
+  }
+
+  if (
+    typeof email !== 'string' ||
+    typeof password !== 'string'
+  ) {
+    return res.status(400).json({
+      message: 'Invalid input.'
+    })
+  }
+
+  const normalizedEmail = email.trim().toLowerCase()
+
+  if (!process.env.JWT_SECRET) {
+    throw new Error('JWT_SECRET is not configured.')
+  }
+
+  const user = await prisma.user.findUnique({
+    where: {
+      email: normalizedEmail
+    }
+  })
+
+  if (!user) {
+    return res.status(401).json({
+      message: 'Invalid email or password.'
+    })
+  }
+
+  const passwordMatches = await bcrypt.compare(
+    password,
+    user.passwordHash
+  )
+
+  if (!passwordMatches) {
+    return res.status(401).json({
+      message: 'Invalid email or password.'
+    })
+  }
+
+  const token = jwt.sign(
+    {
+      userId: user.id,
+      email: user.email
+    },
+    process.env.JWT_SECRET,
+    {
+      expiresIn: '1d'
+    }
+  )
+
+  res.json({
+    message: 'Login successful!',
+    token,
+    user: {
+      id: user.id,
+      name: user.name,
+      email: user.email
+    }
+  })
+}))
+
+// ========================================
+// PROTECT ALL REMAINING API ROUTES
+// Every route below this line requires a JWT.
+// ========================================
+
+app.use('/api', authenticateToken)
+
+// ========================================
+// GET ALL DATA FOR LOGGED-IN USER
+// ========================================
+
+app.get('/api/data', asyncHandler(async (req, res) => {
+  const userId = req.user.userId
+
+  const [
+    applications,
+    interviews,
+    reminders,
+    resumes
+  ] = await Promise.all([
+    prisma.application.findMany({
+      where: { userId },
+      orderBy: { createdAt: 'desc' }
+    }),
+
+    prisma.interview.findMany({
+      where: { userId },
+      include: { application: true },
+      orderBy: { createdAt: 'desc' }
+    }),
+
+    prisma.reminder.findMany({
+      where: { userId },
+      orderBy: { createdAt: 'desc' }
+    }),
+
+    prisma.resume.findMany({
+      where: { userId },
+      orderBy: { createdAt: 'desc' }
+    })
+  ])
+
+  res.json({
+    applications,
+    interviews: interviews.map(formatInterview),
+    reminders: reminders.map(formatReminder),
+    resumes
+  })
+}))
+
+// ========================================
+// APPLICATION ROUTES
+// ========================================
+
+// GET APPLICATIONS
+
+app.get('/api/applications', asyncHandler(async (req, res) => {
+  const applications = await prisma.application.findMany({
+    where: {
+      userId: req.user.userId
+    },
+    orderBy: {
+      createdAt: 'desc'
+    }
+  })
+
+  res.json(applications)
+}))
+
+// CREATE APPLICATION
+
+app.post('/api/applications', asyncHandler(async (req, res) => {
+  const { company, role, type, status, date, notes } = req.body
+
+  if (!company || !role || !type || !date) {
+    return res.status(400).json({
+      message: 'Company, role, type and date are required.'
+    })
+  }
+
+  const application = await prisma.application.create({
+    data: {
+      userId: req.user.userId,
+      company,
+      role,
+      type,
+      status: status || 'Applied',
+      date,
+      notes: notes || ''
+    }
+  })
+
+  res.status(201).json(application)
+}))
+
+// UPDATE APPLICATION
+
+app.put('/api/applications/:id', asyncHandler(async (req, res) => {
+  const id = getId(req.params.id)
+  const userId = req.user.userId
+
+  if (!id) {
+    return res.status(400).json({
+      message: 'Invalid application ID.'
+    })
+  }
+
+  const existing = await prisma.application.findFirst({
+    where: {
+      id,
+      userId
+    }
+  })
+
+  if (!existing) {
+    return res.status(404).json({
+      message: 'Application not found.'
+    })
+  }
+
+  const { company, role, type, status, date, notes } = req.body
+
+  const application = await prisma.application.update({
+    where: { id },
+    data: {
+      ...(company !== undefined && { company }),
+      ...(role !== undefined && { role }),
+      ...(type !== undefined && { type }),
+      ...(status !== undefined && { status }),
+      ...(date !== undefined && { date }),
+      ...(notes !== undefined && { notes })
+    }
+  })
+
+  res.json(application)
+}))
+
+// DELETE APPLICATION
+
+app.delete('/api/applications/:id', asyncHandler(async (req, res) => {
+  const id = getId(req.params.id)
+  const userId = req.user.userId
+
+  if (!id) {
+    return res.status(400).json({
+      message: 'Invalid application ID.'
+    })
+  }
+
+  const application = await prisma.application.findFirst({
+    where: {
+      id,
+      userId
+    }
+  })
+
+  if (!application) {
+    return res.status(404).json({
+      message: 'Application not found.'
+    })
+  }
+
+  await prisma.application.delete({
+    where: { id }
+  })
+
+  res.json({
+    message: 'Application deleted successfully.'
+  })
+}))
+
+// ========================================
+// INTERVIEW ROUTES
+// ========================================
+
+// GET INTERVIEWS
+
+app.get('/api/interviews', asyncHandler(async (req, res) => {
+  const interviews = await prisma.interview.findMany({
+    where: {
+      userId: req.user.userId
+    },
+    include: {
+      application: true
+    },
+    orderBy: {
+      createdAt: 'desc'
+    }
+  })
+
+  res.json(interviews.map(formatInterview))
+}))
+
+// CREATE INTERVIEW
+
+app.post('/api/interviews', asyncHandler(async (req, res) => {
+  const userId = req.user.userId
+
+  const {
+    applicationId,
+    round,
+    date,
+    time,
+    type,
+    status,
+    meetingLink,
+    notes
+  } = req.body
+
+  const parsedApplicationId = getId(applicationId)
+
+  if (!parsedApplicationId || !round || !date || !time) {
+    return res.status(400).json({
+      message: 'Valid application, round, date and time are required.'
+    })
+  }
+
+  const application = await prisma.application.findFirst({
+    where: {
+      id: parsedApplicationId,
+      userId
+    }
+  })
+
+  if (!application) {
+    return res.status(400).json({
+      message: 'Valid application, round, date and time are required.'
+    })
+  }
+
+  const interview = await prisma.interview.create({
+    data: {
+      userId,
+      applicationId: parsedApplicationId,
+      round,
+      date,
+      time,
+      type: type || 'Online',
+      status: status || 'Scheduled',
+      meetingLink: meetingLink || '',
+      notes: notes || ''
+    },
+    include: {
+      application: true
+    }
+  })
+
+  res.status(201).json(formatInterview(interview))
+}))
+
+// UPDATE INTERVIEW
+
+app.put('/api/interviews/:id', asyncHandler(async (req, res) => {
+  const id = getId(req.params.id)
+  const userId = req.user.userId
+
+  if (!id) {
+    return res.status(400).json({
+      message: 'Invalid interview ID.'
+    })
+  }
+
+  const existing = await prisma.interview.findFirst({
+    where: {
+      id,
+      userId
+    }
+  })
+
+  if (!existing) {
+    return res.status(404).json({
+      message: 'Interview not found.'
+    })
+  }
+
+  const {
+    applicationId,
+    round,
+    date,
+    time,
+    type,
+    status,
+    meetingLink,
+    notes
+  } = req.body
+
+  const parsedApplicationId = applicationId !== undefined
+    ? getId(applicationId)
+    : existing.applicationId
+
+  if (!parsedApplicationId) {
+    return res.status(400).json({
+      message: 'Valid job application is required.'
+    })
+  }
+
+  const application = await prisma.application.findFirst({
+    where: {
+      id: parsedApplicationId,
+      userId
+    }
+  })
+
+  if (!application) {
+    return res.status(400).json({
+      message: 'Valid job application is required.'
+    })
+  }
+
+  const interview = await prisma.interview.update({
+    where: { id },
+    data: {
+      applicationId: parsedApplicationId,
+      ...(round !== undefined && { round }),
+      ...(date !== undefined && { date }),
+      ...(time !== undefined && { time }),
+      ...(type !== undefined && { type }),
+      ...(status !== undefined && { status }),
+      ...(meetingLink !== undefined && { meetingLink }),
+      ...(notes !== undefined && { notes })
+    },
+    include: {
+      application: true
+    }
+  })
+
+  res.json(formatInterview(interview))
+}))
+
+// DELETE INTERVIEW
+
+app.delete('/api/interviews/:id', asyncHandler(async (req, res) => {
+  const id = getId(req.params.id)
+
+  if (!id) {
+    return res.status(400).json({
+      message: 'Invalid interview ID.'
+    })
+  }
+
+  const interview = await prisma.interview.findFirst({
+    where: {
+      id,
+      userId: req.user.userId
+    }
+  })
+
+  if (!interview) {
+    return res.status(404).json({
+      message: 'Interview not found.'
+    })
+  }
+
+  await prisma.interview.delete({
+    where: { id }
+  })
+
+  res.json({
+    message: 'Interview deleted successfully.'
+  })
+}))
+
+// ========================================
+// REMINDER ROUTES
+// ========================================
+
+// GET REMINDERS
+
+app.get('/api/reminders', asyncHandler(async (req, res) => {
+  const reminders = await prisma.reminder.findMany({
+    where: {
+      userId: req.user.userId
+    },
+    orderBy: {
+      createdAt: 'desc'
+    }
+  })
+
+  res.json(reminders.map(formatReminder))
+}))
+
+// CREATE REMINDER
+
+app.post('/api/reminders', asyncHandler(async (req, res) => {
+  const userId = req.user.userId
+
+  const {
+    title,
+    category,
+    date,
+    time,
+    applicationId,
+    notes
+  } = req.body
+
+  if (!title || !date) {
+    return res.status(400).json({
+      message: 'Reminder title and date are required.'
+    })
+  }
+
+  const parsedApplicationId = applicationId
+    ? getId(applicationId)
+    : null
+
+  if (applicationId && !parsedApplicationId) {
+    return res.status(400).json({
+      message: 'Linked application does not exist.'
+    })
+  }
+
+  if (parsedApplicationId) {
+    const application = await prisma.application.findFirst({
+      where: {
+        id: parsedApplicationId,
+        userId
+      }
+    })
+
+    if (!application) {
+      return res.status(400).json({
+        message: 'Linked application does not exist.'
+      })
+    }
+  }
+
+  const reminder = await prisma.reminder.create({
+    data: {
+      userId,
+      title,
+      category: category || 'Other',
+      date,
+      time: time || '',
+      applicationId: parsedApplicationId,
+      notes: notes || ''
+    }
+  })
+
+  res.status(201).json(formatReminder(reminder))
+}))
+
+// UPDATE REMINDER
+
+app.put('/api/reminders/:id', asyncHandler(async (req, res) => {
+  const id = getId(req.params.id)
+  const userId = req.user.userId
+
+  if (!id) {
+    return res.status(400).json({
+      message: 'Invalid reminder ID.'
+    })
+  }
+
+  const existing = await prisma.reminder.findFirst({
+    where: {
+      id,
+      userId
+    }
+  })
+
+  if (!existing) {
+    return res.status(404).json({
+      message: 'Reminder not found.'
+    })
+  }
+
+  const {
+    title,
+    category,
+    date,
+    time,
+    applicationId,
+    notes
+  } = req.body
+
+  let parsedApplicationId = existing.applicationId
+
+  if (applicationId !== undefined) {
+    parsedApplicationId = applicationId
+      ? getId(applicationId)
+      : null
+
+    if (applicationId && !parsedApplicationId) {
+      return res.status(400).json({
+        message: 'Linked application does not exist.'
+      })
+    }
+  }
+
+  if (parsedApplicationId) {
+    const application = await prisma.application.findFirst({
+      where: {
+        id: parsedApplicationId,
+        userId
+      }
+    })
+
+    if (!application) {
+      return res.status(400).json({
+        message: 'Linked application does not exist.'
+      })
+    }
+  }
+
+  const reminder = await prisma.reminder.update({
+    where: { id },
+    data: {
+      ...(title !== undefined && { title }),
+      ...(category !== undefined && { category }),
+      ...(date !== undefined && { date }),
+      ...(time !== undefined && { time }),
+      ...(applicationId !== undefined && {
+        applicationId: parsedApplicationId
+      }),
+      ...(notes !== undefined && { notes })
+    }
+  })
+
+  res.json(formatReminder(reminder))
+}))
+
+// DELETE REMINDER
+
+app.delete('/api/reminders/:id', asyncHandler(async (req, res) => {
+  const id = getId(req.params.id)
+
+  if (!id) {
+    return res.status(400).json({
+      message: 'Invalid reminder ID.'
+    })
+  }
+
+  const reminder = await prisma.reminder.findFirst({
+    where: {
+      id,
+      userId: req.user.userId
+    }
+  })
+
+  if (!reminder) {
+    return res.status(404).json({
+      message: 'Reminder not found.'
+    })
+  }
+
+  await prisma.reminder.delete({
+    where: { id }
+  })
+
+  res.json({
+    message: 'Reminder deleted successfully.'
+  })
+}))
+
+// ========================================
+// RESUME ROUTES
+// ========================================
+
+// GET RESUMES
+
+app.get('/api/resumes', asyncHandler(async (req, res) => {
+  const resumes = await prisma.resume.findMany({
+    where: {
+      userId: req.user.userId
+    },
+    orderBy: {
+      createdAt: 'desc'
+    }
+  })
+
+  res.json(resumes)
+}))
+
+// UPLOAD RESUME
+
+app.post(
+  '/api/resumes',
+  upload.single('resume'),
+  asyncHandler(async (req, res) => {
+    if (!req.file) {
+      return res.status(400).json({
+        message: 'Please select a resume file.'
+      })
+    }
+
+    const { title, version, targetRole, notes } = req.body
+
+    if (!title || !version || !targetRole) {
+      deleteUploadedFile(req.file.filename)
+
+      return res.status(400).json({
+        message: 'Title, version and target role are required.'
+      })
+    }
+
+    try {
+      const resume = await prisma.resume.create({
+        data: {
+          userId: req.user.userId,
+          title,
+          version,
+          targetRole,
+          notes: notes || '',
+          fileName: req.file.filename,
+          originalName: req.file.originalname,
+          fileUrl: ''
+        }
+      })
+
+      const updatedResume = await prisma.resume.update({
+        where: {
+          id: resume.id
+        },
+        data: {
+          fileUrl: `/api/resumes/${resume.id}/download`
+        }
+      })
+
+      res.status(201).json(updatedResume)
+    } catch (error) {
+      deleteUploadedFile(req.file.filename)
+      throw error
+    }
+  })
+)
+
+// DOWNLOAD RESUME — AUTHENTICATED AND OWNER-ONLY
+
+app.get('/api/resumes/:id/download', asyncHandler(async (req, res) => {
+  const id = getId(req.params.id)
+
+  if (!id) {
+    return res.status(400).json({
+      message: 'Invalid resume ID.'
+    })
+  }
+
+  const resume = await prisma.resume.findFirst({
+    where: {
+      id,
+      userId: req.user.userId
+    }
+  })
+
+  if (!resume) {
+    return res.status(404).json({
+      message: 'Resume not found.'
+    })
+  }
+
+  const safeFilename = path.basename(resume.fileName)
+  const filePath = path.join(uploadFolder, safeFilename)
+
+  if (!fs.existsSync(filePath)) {
+    return res.status(404).json({
+      message: 'Resume file not found.'
+    })
+  }
+
+  res.download(filePath, path.basename(resume.originalName), (error) => {
+    if (error && !res.headersSent) {
+      res.status(500).json({
+        message: 'Unable to download resume.'
+      })
+    }
+  })
+}))
+
+// UPDATE RESUME DETAILS
+
+app.put('/api/resumes/:id', asyncHandler(async (req, res) => {
+  const id = getId(req.params.id)
+  const userId = req.user.userId
+
+  if (!id) {
+    return res.status(400).json({
+      message: 'Invalid resume ID.'
+    })
+  }
+
+  const existing = await prisma.resume.findFirst({
+    where: {
+      id,
+      userId
+    }
+  })
+
+  if (!existing) {
+    return res.status(404).json({
+      message: 'Resume not found.'
+    })
+  }
+
+  const { title, version, targetRole, notes } = req.body
+
+  const resume = await prisma.resume.update({
+    where: { id },
+    data: {
+      ...(title !== undefined && { title }),
+      ...(version !== undefined && { version }),
+      ...(targetRole !== undefined && { targetRole }),
+      ...(notes !== undefined && { notes })
+    }
+  })
+
+  res.json(resume)
+}))
+
+// DELETE RESUME
+
+app.delete('/api/resumes/:id', asyncHandler(async (req, res) => {
+  const id = getId(req.params.id)
+
+  if (!id) {
+    return res.status(400).json({
+      message: 'Invalid resume ID.'
+    })
+  }
+
+  const resume = await prisma.resume.findFirst({
+    where: {
+      id,
+      userId: req.user.userId
+    }
+  })
+
+  if (!resume) {
+    return res.status(404).json({
+      message: 'Resume not found.'
+    })
+  }
+
+  await prisma.resume.delete({
+    where: { id }
+  })
+
+  deleteUploadedFile(resume.fileName)
+
+  res.json({
+    message: 'Resume deleted successfully.'
+  })
+}))
+
+// ========================================
+// ERROR HANDLING
+// ========================================
+
+app.use((err, req, res, next) => {
+  console.error(err)
+
+  if (err instanceof multer.MulterError) {
+    return res.status(400).json({
+      message: err.code === 'LIMIT_FILE_SIZE'
+        ? 'File must be 5 MB or smaller.'
+        : err.message
+    })
+  }
+
+  if (
+    err.message === 'Only PDF, DOC and DOCX files are allowed.'
+  ) {
+    return res.status(400).json({
+      message: err.message
+    })
+  }
+
+  if (err.code === 'P2002') {
+    return res.status(409).json({
+      message: 'This record already exists.'
+    })
+  }
+
+  res.status(500).json({
+    message: 'Something went wrong.'
+  })
+})
+
+// ========================================
+// START SERVER
+// ========================================
+
+const server = app.listen(PORT, () => {
+  console.log(`CareerOS backend running at http://localhost:${PORT}`)
+})
+
+// ========================================
+// GRACEFUL SHUTDOWN
+// ========================================
+
+async function shutdown() {
+  console.log('\nShutting down CareerOS backend...')
+
+  server.close(async () => {
+    await prisma.$disconnect()
+    console.log('Database connection closed.')
+    process.exit(0)
+  })
+}
+
+process.on('SIGINT', shutdown)
+process.on('SIGTERM', shutdown)

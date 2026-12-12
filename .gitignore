@@ -1,0 +1,40 @@
+node_modules/
+client/node_modules/
+server/node_modules/
+
+.env
+.env.*
+!.env.example
+
+client/.env
+client/.env.*
+server/.env
+server/.env.*
+
+dist/
+build/
+coverage/
+
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+server/uploads/
+
+server/generated/
+
+# AI coding assistant files
+server/.claude/
+server/.cursor/
+server/.devin/
+server/.windsurf/
+
+# AI assistant files
+server/.agents/
+
+# Local backup and testing files
+server/auth.js
+server/prisma.config.ts.backup
+server/test-db.js
+server/skills-lock.json
