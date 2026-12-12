@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import './App.css'
 
 const API = 'http://localhost:5000/api'
@@ -135,6 +135,27 @@ function App() {
   const [editingResumeId, setEditingResumeId] = useState(null)
   const [resumeData, setResumeData] = useState(emptyResume)
 
+  // Settings state
+  const [profileData, setProfileData] = useState({
+    name: currentUser?.name || '',
+    email: currentUser?.email || ''
+  })
+  const [profileLoading, setProfileLoading] = useState(false)
+  const [profileSaving, setProfileSaving] = useState(false)
+  const [passwordData, setPasswordData] = useState({
+    currentPassword: '',
+    newPassword: '',
+    confirmPassword: ''
+  })
+  const [passwordSaving, setPasswordSaving] = useState(false)
+  const [settingsMessage, setSettingsMessage] = useState('')
+  const [settingsError, setSettingsError] = useState('')
+  const [settingsTheme, setSettingsTheme] = useState(
+    () => localStorage.getItem('careeros_theme') || 'light'
+  )
+  const [emailNotifications, setEmailNotifications] = useState(
+    () => localStorage.getItem('careeros_notifications') !== 'false'
+  )
   const today = localDate()
 
   // Load backend data
@@ -220,6 +241,124 @@ function App() {
     }
   }
 
+  // Load account profile when Settings is opened
+  useEffect(() => {
+    if (activePage !== 'Settings' || !token) return
+
+    async function loadProfile() {
+      setProfileLoading(true)
+      setSettingsError('')
+      setSettingsMessage('')
+
+      try {
+        const result = await apiRequest('/settings/profile')
+
+        setProfileData({
+          name: result.name || '',
+          email: result.email || ''
+        })
+
+        setCurrentUser({
+          id: result.id,
+          name: result.name,
+          email: result.email
+        })
+
+        localStorage.setItem('careeros_user', JSON.stringify({
+          id: result.id,
+          name: result.name,
+          email: result.email
+        }))
+      } catch (err) {
+        setSettingsError(err.message)
+      } finally {
+        setProfileLoading(false)
+      }
+    }
+
+    loadProfile()
+  }, [activePage, token])
+
+  async function handleProfileSave(event) {
+    event.preventDefault()
+    setSettingsError('')
+    setSettingsMessage('')
+    setProfileSaving(true)
+
+    try {
+      const result = await apiRequest('/settings/profile', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(profileData)
+      })
+
+      setProfileData({
+        name: result.user.name,
+        email: result.user.email
+      })
+
+      setCurrentUser(result.user)
+      localStorage.setItem('careeros_user', JSON.stringify(result.user))
+
+      setSettingsMessage(result.message)
+    } catch (err) {
+      setSettingsError(err.message)
+    } finally {
+      setProfileSaving(false)
+    }
+  }
+
+  async function handlePasswordChange(event) {
+    event.preventDefault()
+    setSettingsError('')
+    setSettingsMessage('')
+
+    if (passwordData.newPassword !== passwordData.confirmPassword) {
+      setSettingsError('New password and confirmation do not match.')
+      return
+    }
+
+    if (passwordData.newPassword.length < 8) {
+      setSettingsError('New password must contain at least 8 characters.')
+      return
+    }
+
+    setPasswordSaving(true)
+
+    try {
+      const result = await apiRequest('/settings/password', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          currentPassword: passwordData.currentPassword,
+          newPassword: passwordData.newPassword
+        })
+      })
+
+      setPasswordData({
+        currentPassword: '',
+        newPassword: '',
+        confirmPassword: ''
+      })
+
+      setSettingsMessage(result.message)
+    } catch (err) {
+      setSettingsError(err.message)
+    } finally {
+      setPasswordSaving(false)
+    }
+  }
+
+  function handleThemeChange(value) {
+    setSettingsTheme(value)
+    localStorage.setItem('careeros_theme', value)
+    document.body.dataset.theme = value
+  }
+
+  function handleNotificationChange(value) {
+    setEmailNotifications(value)
+    localStorage.setItem('careeros_notifications', String(value))
+  }
   function handleLogout() {
     localStorage.removeItem('careeros_token')
     localStorage.removeItem('careeros_user')
@@ -1913,12 +2052,226 @@ function App() {
 
             {/* SETTINGS */}
             {activePage === 'Settings' && (
-              <section className="page-placeholder">
-                <div className="placeholder-card">
-                  <h2>Settings</h2>
-                  <p>Your Settings workspace will appear here.</p>
-                  <span>More features coming soon!</span>
+              <section className="settings-page">
+                <div className="section-heading">
+                  <h2>Account Settings</h2>
+                  <p>Manage your profile, security and preferences.</p>
                 </div>
+
+                {settingsMessage && (
+                  <div className="settings-success">{settingsMessage}</div>
+                )}
+
+                {settingsError && (
+                  <div className="settings-error">{settingsError}</div>
+                )}
+
+                {profileLoading ? (
+                  <p className="loading-message">Loading account settings...</p>
+                ) : (
+                  <>
+                    <section className="settings-card">
+                      <div className="settings-card-heading">
+                        <div>
+                          <h3>Profile Information</h3>
+                          <p>Update the personal information linked to your account.</p>
+                        </div>
+                        <span className="settings-icon">01</span>
+                      </div>
+
+                      <form onSubmit={handleProfileSave} className="settings-form">
+                        <div className="settings-field">
+                          <label>Full Name</label>
+                          <input
+                            type="text"
+                            value={profileData.name}
+                            onChange={event => setProfileData({
+                              ...profileData,
+                              name: event.target.value
+                            })}
+                            minLength="2"
+                            maxLength="60"
+                            required
+                          />
+                        </div>
+
+                        <div className="settings-field">
+                          <label>Email Address</label>
+                          <input
+                            type="email"
+                            value={profileData.email}
+                            onChange={event => setProfileData({
+                              ...profileData,
+                              email: event.target.value
+                            })}
+                            required
+                          />
+                        </div>
+
+                        <button type="submit" disabled={profileSaving}>
+                          {profileSaving ? 'Saving...' : 'Save Profile'}
+                        </button>
+                      </form>
+                    </section>
+
+                    <section className="settings-card">
+                      <div className="settings-card-heading">
+                        <div>
+                          <h3>Password & Security</h3>
+                          <p>Change your password to keep your account secure.</p>
+                        </div>
+                        <span className="settings-icon">02</span>
+                      </div>
+
+                      <form onSubmit={handlePasswordChange} className="settings-form">
+                        <div className="settings-field">
+                          <label>Current Password</label>
+                          <input
+                            type="password"
+                            value={passwordData.currentPassword}
+                            onChange={event => setPasswordData({
+                              ...passwordData,
+                              currentPassword: event.target.value
+                            })}
+                            autoComplete="current-password"
+                            required
+                          />
+                        </div>
+
+                        <div className="settings-field">
+                          <label>New Password</label>
+                          <input
+                            type="password"
+                            value={passwordData.newPassword}
+                            onChange={event => setPasswordData({
+                              ...passwordData,
+                              newPassword: event.target.value
+                            })}
+                            minLength="8"
+                            autoComplete="new-password"
+                            required
+                          />
+                          <small>Use at least 8 characters.</small>
+                        </div>
+
+                        <div className="settings-field">
+                          <label>Confirm New Password</label>
+                          <input
+                            type="password"
+                            value={passwordData.confirmPassword}
+                            onChange={event => setPasswordData({
+                              ...passwordData,
+                              confirmPassword: event.target.value
+                            })}
+                            minLength="8"
+                            autoComplete="new-password"
+                            required
+                          />
+                        </div>
+
+                        <button type="submit" disabled={passwordSaving}>
+                          {passwordSaving ? 'Updating...' : 'Update Password'}
+                        </button>
+                      </form>
+                    </section>
+
+                    <section className="settings-card">
+                      <div className="settings-card-heading">
+                        <div>
+                          <h3>App Preferences</h3>
+                          <p>Choose how CareerOS looks and handles preferences.</p>
+                        </div>
+                        <span className="settings-icon">03</span>
+                      </div>
+
+                      <div className="settings-preference">
+                        <div>
+                          <strong>Appearance</strong>
+                          <p>Select your preferred application theme.</p>
+                        </div>
+
+                        <select
+                          value={settingsTheme}
+                          onChange={event => handleThemeChange(event.target.value)}
+                        >
+                          <option value="light">Light</option>
+                          <option value="dark">Dark</option>
+                        </select>
+                      </div>
+
+                      <div className="settings-preference">
+                        <div>
+                          <strong>Notification Preference</strong>
+                          <p>Save your preference for future notification features.</p>
+                        </div>
+
+                        <label className="settings-toggle">
+                          <input
+                            type="checkbox"
+                            checked={emailNotifications}
+                            onChange={event => handleNotificationChange(event.target.checked)}
+                          />
+                          <span>{emailNotifications ? 'Enabled' : 'Disabled'}</span>
+                        </label>
+                      </div>
+
+                      <p className="settings-note">
+                        Notification preference is saved locally. Email and browser
+                        notifications are not currently implemented.
+                      </p>
+                    </section>
+
+                    <section className="settings-card">
+                      <div className="settings-card-heading">
+                        <div>
+                          <h3>Account Information</h3>
+                          <p>Overview of your CareerOS account.</p>
+                        </div>
+                        <span className="settings-icon">04</span>
+                      </div>
+
+                      <div className="settings-account-row">
+                        <span>Account name</span>
+                        <strong>{currentUser?.name || profileData.name}</strong>
+                      </div>
+
+                      <div className="settings-account-row">
+                        <span>Email address</span>
+                        <strong>{currentUser?.email || profileData.email}</strong>
+                      </div>
+
+                      <div className="settings-account-row">
+                        <span>Applications tracked</span>
+                        <strong>{applications.length}</strong>
+                      </div>
+
+                      <div className="settings-account-row">
+                        <span>Interviews tracked</span>
+                        <strong>{interviews.length}</strong>
+                      </div>
+
+                      <div className="settings-account-row">
+                        <span>Resume versions</span>
+                        <strong>{resumes.length}</strong>
+                      </div>
+                    </section>
+
+                    <section className="settings-card settings-logout-card">
+                      <div>
+                        <h3>Sign Out</h3>
+                        <p>Sign out of your CareerOS account on this device.</p>
+                      </div>
+
+                      <button
+                        type="button"
+                        className="settings-logout-button"
+                        onClick={handleLogout}
+                      >
+                        Log Out
+                      </button>
+                    </section>
+                  </>
+                )}
               </section>
             )}
 
@@ -1937,3 +2290,4 @@ const authInputStyle = {
 }
 
 export default App
+

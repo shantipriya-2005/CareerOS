@@ -1,4 +1,4 @@
-require('dotenv').config()
+﻿require('dotenv').config()
 
 const express = require('express')
 const cors = require('cors')
@@ -375,6 +375,137 @@ app.post('/api/auth/login', asyncHandler(async (req, res) => {
 app.use('/api', authenticateToken)
 
 // ========================================
+
+// ========================================
+// SETTINGS: GET PROFILE
+// ========================================
+
+app.get('/api/settings/profile', asyncHandler(async (req, res) => {
+  const user = await prisma.user.findUnique({
+    where: { id: req.user.userId },
+    select: {
+      id: true,
+      name: true,
+      email: true,
+      createdAt: true
+    }
+  })
+
+  if (!user) {
+    return res.status(404).json({ message: 'User account not found.' })
+  }
+
+  res.json(user)
+}))
+
+// ========================================
+// SETTINGS: UPDATE PROFILE
+// ========================================
+
+app.put('/api/settings/profile', asyncHandler(async (req, res) => {
+  const name = typeof req.body.name === 'string' ? req.body.name.trim() : ''
+  const email = typeof req.body.email === 'string'
+    ? req.body.email.trim().toLowerCase()
+    : ''
+
+  if (name.length < 2 || name.length > 60) {
+    return res.status(400).json({
+      message: 'Name must be between 2 and 60 characters.'
+    })
+  }
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return res.status(400).json({
+      message: 'Please enter a valid email address.'
+    })
+  }
+
+  try {
+    const user = await prisma.user.update({
+      where: { id: req.user.userId },
+      data: { name, email },
+      select: {
+        id: true,
+        name: true,
+        email: true,
+        createdAt: true
+      }
+    })
+
+    res.json({
+      message: 'Profile updated successfully.',
+      user
+    })
+  } catch (error) {
+    if (error.code === 'P2002') {
+      return res.status(409).json({
+        message: 'This email address is already registered.'
+      })
+    }
+
+    throw error
+  }
+}))
+
+// ========================================
+// SETTINGS: CHANGE PASSWORD
+// ========================================
+
+app.put('/api/settings/password', asyncHandler(async (req, res) => {
+  const { currentPassword, newPassword } = req.body
+
+  if (!currentPassword || !newPassword) {
+    return res.status(400).json({
+      message: 'Current password and new password are required.'
+    })
+  }
+
+  if (typeof newPassword !== 'string' || newPassword.length < 8) {
+    return res.status(400).json({
+      message: 'New password must contain at least 8 characters.'
+    })
+  }
+
+  const user = await prisma.user.findUnique({
+    where: { id: req.user.userId }
+  })
+
+  if (!user) {
+    return res.status(404).json({ message: 'User account not found.' })
+  }
+
+  const passwordMatches = await bcrypt.compare(
+    currentPassword,
+    user.passwordHash
+  )
+
+  if (!passwordMatches) {
+    return res.status(400).json({
+      message: 'Your current password is incorrect.'
+    })
+  }
+
+  const samePassword = await bcrypt.compare(
+    newPassword,
+    user.passwordHash
+  )
+
+  if (samePassword) {
+    return res.status(400).json({
+      message: 'Your new password must be different from your current password.'
+    })
+  }
+
+  const passwordHash = await bcrypt.hash(newPassword, 12)
+
+  await prisma.user.update({
+    where: { id: req.user.userId },
+    data: { passwordHash }
+  })
+
+  res.json({ message: 'Password changed successfully.' })
+}))
+
 // GET ALL DATA FOR LOGGED-IN USER
 // ========================================
 
