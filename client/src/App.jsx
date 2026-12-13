@@ -39,6 +39,16 @@ const pages = [
   'Settings'
 ]
 
+const pageIcons = {
+  Dashboard: '⌂',
+  'My Applications': '▤',
+  Interviews: '◷',
+  Calendar: '▦',
+  'My Resumes': '▧',
+  Analytics: '⌁',
+  Settings: '⚙'
+}
+
 const emptyApplication = {
   company: '', role: '', type: '', status: 'Applied', date: '', notes: ''
 }
@@ -1242,38 +1252,59 @@ function App() {
   return (
     <div className="dashboard">
       <aside className="sidebar">
-        <h2>CareerOS</h2>
-        <nav>
+        <div className="sidebar-brand">
+          <span className="sidebar-brand-mark" aria-hidden="true">C</span>
+          <div className="sidebar-brand-copy">
+            <h2>CareerOS</h2>
+            <span>Your career workspace</span>
+          </div>
+        </div>
+
+        <div className="sidebar-nav-label">WORKSPACE</div>
+        <nav aria-label="Main navigation">
           {pages.map(page => (
             <button
               key={page}
+              type="button"
               className={activePage === page ? 'active' : ''}
               onClick={() => setActivePage(page)}
+              aria-current={activePage === page ? 'page' : undefined}
             >
-              {page}
+              <span className="nav-icon" aria-hidden="true">{pageIcons[page]}</span>
+              <span className="nav-label">{page}</span>
+              {activePage === page && <span className="nav-active-indicator" aria-hidden="true" />}
             </button>
           ))}
         </nav>
+
+        <div className="sidebar-bottom">
+          <div className="sidebar-bottom-caption">YOUR SPACE</div>
+          <div className="sidebar-user-card">
+            <span className="sidebar-user-avatar">
+              {(currentUser?.name || 'C').trim().charAt(0).toUpperCase()}
+            </span>
+            <span className="sidebar-user-copy">
+              <strong>{currentUser?.name || 'CareerOS user'}</strong>
+              <small>Personal workspace</small>
+            </span>
+            <span className="sidebar-user-status" title="Signed in" />
+          </div>
+        </div>
       </aside>
 
       <div className="main-content">
-        <header>
-          <h1>
-            {activePage === 'Dashboard'
-              ? 'Welcome to CareerOS'
-              : activePage}
-          </h1>
+        <header className="app-topbar">
+          <div className="topbar-copy">
+            <div className="topbar-eyebrow">CAREEROS <span>/</span> WORKSPACE</div>
+            <h1>
+              {activePage === 'Dashboard'
+                ? 'Welcome to CareerOS'
+                : activePage}
+            </h1>
+            <p>Your personal career management platform.</p>
+          </div>
 
-          <p>Your personal career management platform.</p>
-
-          <div style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'flex-end',
-            gap: '12px',
-            flexWrap: 'wrap',
-            marginTop: '10px'
-          }}>
+          <div className="topbar-actions">
             <button
               type="button"
               className="theme-switch-button"
@@ -1286,16 +1317,17 @@ function App() {
               {settingsTheme === 'dark' ? 'Light mode' : 'Dark mode'}
             </button>
             {currentUser?.name && (
-              <span style={{ color: 'var(--text-muted)', fontSize: '14px' }}>
-                Signed in as <strong>{currentUser.name}</strong>
+              <span className="topbar-user">
+                <span className="topbar-user-avatar">{currentUser.name.trim().charAt(0).toUpperCase()}</span>
+                <span><small>Signed in as</small><strong>{currentUser.name}</strong></span>
               </span>
             )}
             <button
               type="button"
-              className="cancel-button"
+              className="topbar-logout"
               onClick={handleLogout}
             >
-              Logout
+              Log out
             </button>
           </div>
         </header>
@@ -1310,7 +1342,7 @@ function App() {
         {loading ? (
           <p className="loading-message">Loading your CareerOS data...</p>
         ) : (
-          <main key={activePage} className="dashboard-page-transition">
+          <main key={activePage} className="dashboard-page-transition page-content">
 
             {/* DASHBOARD */}
             {activePage === 'Dashboard' && (
@@ -1324,15 +1356,21 @@ function App() {
                   </div>
                 </div>
 
-                <section className="stats-container">
-                  <StatCard title="Total Applications" value={applications.length} />
-                  <StatCard title="Interviews" value={interviewCount} />
-                  <StatCard title="Offers" value={offerCount} />
-                  <StatCard title="Rejected" value={rejectedCount} />
-                </section>
+                <div className="dashboard-overview">
+                  <section className="stats-container">
+                    <StatCard title="Total Applications" value={applications.length} />
+                    <StatCard title="Interviews" value={interviewCount} />
+                    <StatCard title="Offers" value={offerCount} />
+                    <StatCard title="Rejected" value={rejectedCount} />
+                  </section>
 
-                <section className="applications-section">
-                  <h2>Recent Applications</h2>
+                  <div className="dashboard-content-grid">
+                    <div className="dashboard-primary-column">
+                      <section className="applications-section dashboard-panel dashboard-applications-panel">
+                        <div className="panel-heading-row">
+                          <div><span className="panel-eyebrow">YOUR PIPELINE</span><h2>Recent Applications</h2></div>
+                          <span className="panel-count">{applications.length} total</span>
+                        </div>
                   <div className="table-wrapper">
                     <table>
                       <thead>
@@ -1369,8 +1407,13 @@ function App() {
                   </div>
                 </section>
 
-                <section className="applications-section">
-                  <h2>Upcoming Interviews</h2>
+                    </div>
+
+                    <aside className="dashboard-side-column">
+                      <section className="applications-section dashboard-panel dashboard-upcoming-panel">
+                        <div className="panel-heading-row">
+                          <div><span className="panel-eyebrow">NEXT ON YOUR CALENDAR</span><h2>Upcoming Interviews</h2></div>
+                        </div>
                   {upcomingInterviews.length === 0 ? (
                     <p className="empty-message">No upcoming interviews.</p>
                   ) : (
@@ -1391,8 +1434,10 @@ function App() {
                   )}
                 </section>
 
-                <section className="applications-section">
-                  <h2>Upcoming Reminders</h2>
+                      <section className="applications-section dashboard-panel dashboard-reminders-panel">
+                        <div className="panel-heading-row">
+                          <div><span className="panel-eyebrow">DON’T MISS A STEP</span><h2>Upcoming Reminders</h2></div>
+                        </div>
                   {upcomingReminders.length === 0 ? (
                     <p className="empty-message">No upcoming reminders.</p>
                   ) : (
@@ -1411,7 +1456,10 @@ function App() {
                       ))}
                     </div>
                   )}
-                </section>
+                      </section>
+                    </aside>
+                  </div>
+                </div>
               </>
             )}
 
@@ -1475,8 +1523,13 @@ function App() {
                   </div>
                 )}
 
-                <div className="filter-container">
-                  <input
+                <div className="applications-toolbar">
+                  <div className="list-view-heading">
+                    <span className="panel-eyebrow">APPLICATION PIPELINE</span>
+                    <strong>Manage your opportunities</strong>
+                  </div>
+                  <div className="filter-container">
+                    <input
                     placeholder="Search company or job role..."
                     value={applicationSearch}
                     onChange={event => setApplicationSearch(event.target.value)}
@@ -1488,10 +1541,14 @@ function App() {
                     <option>Offer</option>
                     <option>Rejected</option>
                   </select>
+                  </div>
                 </div>
 
-                <section className="applications-section">
-                  <h2>All Applications ({filteredApplications.length})</h2>
+                <section className="applications-section applications-table-panel">
+                  <div className="panel-heading-row">
+                    <div><span className="panel-eyebrow">RECORDS</span><h2>All Applications</h2></div>
+                    <span className="panel-count">{filteredApplications.length} results</span>
+                  </div>
                   <div className="table-wrapper">
                     <table>
                       <thead>
@@ -1607,7 +1664,12 @@ function App() {
                   </div>
                 )}
 
-                <div className="filter-container">
+                <div className="applications-toolbar">
+                  <div className="list-view-heading">
+                    <span className="panel-eyebrow">INTERVIEW TRACKER</span>
+                    <strong>Rounds and follow-ups</strong>
+                  </div>
+                  <div className="filter-container">
                   <input placeholder="Search company or role..." value={interviewSearch} onChange={event => setInterviewSearch(event.target.value)} />
                   <select value={interviewFilter} onChange={event => setInterviewFilter(event.target.value)}>
                     <option>All</option>
@@ -1615,10 +1677,15 @@ function App() {
                     <option>Completed</option>
                     <option>Cancelled</option>
                   </select>
+                  </div>
                 </div>
 
-                <section className="applications-section">
-                  <h2>All Interviews ({filteredInterviews.length})</h2>
+                <div className="interviews-overview-grid">
+                  <section className="applications-section interview-table-panel">
+                    <div className="panel-heading-row">
+                      <div><span className="panel-eyebrow">ALL RECORDS</span><h2>All Interviews</h2></div>
+                      <span className="panel-count">{filteredInterviews.length} results</span>
+                    </div>
                   <div className="table-wrapper">
                     <table>
                       <thead>
@@ -1650,8 +1717,10 @@ function App() {
                   </div>
                 </section>
 
-                <section className="applications-section">
-                  <h2>Upcoming Interview Schedule</h2>
+                  <section className="applications-section interview-schedule-panel">
+                    <div className="panel-heading-row">
+                      <div><span className="panel-eyebrow">COMING UP</span><h2>Interview Schedule</h2></div>
+                    </div>
                   <div className="upcoming-list">
                     {upcomingInterviews.length === 0 ? (
                       <p className="empty-message">No upcoming interviews.</p>
@@ -1662,7 +1731,8 @@ function App() {
                       </div>
                     ))}
                   </div>
-                </section>
+                  </section>
+                </div>
               </section>
             )}
 
@@ -1679,7 +1749,9 @@ function App() {
                   </button>
                 </div>
 
-                <div className="calendar-navigation">
+                <div className="calendar-workspace-grid">
+                  <div className="calendar-main-column">
+                    <div className="calendar-navigation">
                   <div className="calendar-month">
                     <h2>{monthName} {year}</h2>
                     <p>Select a date to view its events.</p>
@@ -1728,13 +1800,15 @@ function App() {
                   </div>
                 </div>
 
-                <div className="calendar-legend">
-                  <span><i className="legend-dot interview-dot" /> Interviews</span>
-                  <span><i className="legend-dot reminder-dot" /> Reminders</span>
-                  <span><i className="legend-dot today-dot" /> Today</span>
-                </div>
+                    <div className="calendar-legend">
+                      <span><i className="legend-dot interview-dot" /> Interviews</span>
+                      <span><i className="legend-dot reminder-dot" /> Reminders</span>
+                      <span><i className="legend-dot today-dot" /> Today</span>
+                    </div>
+                  </div>
 
-                <section className="applications-section">
+                  <div className="calendar-side-column">
+                    <section className="applications-section selected-date-panel">
                   <div className="selected-date-header">
                     <div>
                       <h2>Events on {selectedCalendarDate}</h2>
@@ -1777,7 +1851,9 @@ function App() {
                       ))}
                     </div>
                   )}
-                </section>
+                    </section>
+                  </div>
+                </div>
 
                 {showReminderForm && (
                   <div className="form-card reminder-form">
@@ -1987,8 +2063,9 @@ function App() {
                   />
                 </section>
 
-                <section className="applications-section">
-                  <h2>Application Status Breakdown</h2>
+                <div className="analytics-feature-grid">
+                  <section className="applications-section analytics-status-panel">
+                    <div className="panel-heading-row"><div><span className="panel-eyebrow">PIPELINE HEALTH</span><h2>Application Status</h2></div></div>
                   {totalApplications === 0 ? (
                     <p className="empty-message">
                       Add applications to see your status analytics.
@@ -2084,8 +2161,10 @@ function App() {
                   </div>
                 </section>
 
-                <section className="applications-section">
-                  <h2>Interview Statistics</h2>
+                </div>
+
+                <section className="applications-section analytics-interview-panel">
+                  <div className="panel-heading-row"><div><span className="panel-eyebrow">CONVERSATION PROGRESS</span><h2>Interview Statistics</h2></div></div>
                   <div className="stats-container">
                     <StatCard title="Scheduled" value={interviewStatusCounts.Scheduled} />
                     <StatCard title="Completed" value={interviewStatusCounts.Completed} />
@@ -2225,6 +2304,7 @@ function App() {
                   <p className="loading-message">Loading account settings...</p>
                 ) : (
                   <>
+                    <div className="settings-grid">
                     <section className="settings-card">
                       <div className="settings-card-heading">
                         <div>
@@ -2425,6 +2505,7 @@ function App() {
                         Log Out
                       </button>
                     </section>
+                    </div>
                   </>
                 )}
               </section>
