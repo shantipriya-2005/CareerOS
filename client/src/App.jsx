@@ -1,8 +1,8 @@
 ﻿import { useEffect, useState } from 'react'
 import './App.css'
 
-const API = 'http://localhost:5000/api'
-const SERVER = 'http://localhost:5000'
+const SERVER = (import.meta.env.VITE_API_URL || 'http://localhost:5000').replace(/\/$/, '')
+const API = `${SERVER}/api`
 
 const pages = [
   'Dashboard',
