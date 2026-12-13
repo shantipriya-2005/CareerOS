@@ -1,7 +1,7 @@
 {
-  "name": "careeros-server",
+  "name": "trackfolio-server",
   "version": "1.0.0",
-  "description": "CareerOS backend API",
+  "description": "Trackfolio backend API",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

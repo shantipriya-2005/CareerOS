@@ -1004,7 +1004,7 @@ function App() {
     return (
       <div className="auth-screen">
         <div className="auth-layout">
-          <section className="auth-visual" aria-label="CareerOS introduction">
+          <section className="auth-visual" aria-label="Trackfolio introduction">
             <div className="auth-visual-glow auth-glow-one" />
             <div className="auth-visual-glow auth-glow-two" />
             <div className="auth-sun" />
@@ -1071,8 +1071,8 @@ function App() {
 
             <div className="auth-visual-content">
               <div className="auth-brand">
-                <span className="auth-brand-mark">C</span>
-                <span>CareerOS</span>
+                <span className="auth-brand-mark">T</span>
+                <span>Trackfolio</span>
               </div>
 
               <div className="auth-hero-copy">
@@ -1081,7 +1081,7 @@ function App() {
                   Plan Today for a
                   <span>Better Tomorrow.</span>
                 </h1>
-                <p>Your personal career management platform.</p>
+                <p>Your career journey, all in one place.</p>
                 <div className="auth-hero-rule">
                   <span />
                   <span />
@@ -1102,8 +1102,8 @@ function App() {
           <section className="auth-form-side" aria-label="Account access">
             <div className="auth-form-wrap">
               <div className="auth-mobile-brand">
-                <span className="auth-brand-mark">C</span>
-                <span>CareerOS</span>
+                <span className="auth-brand-mark">T</span>
+                <span>Trackfolio</span>
               </div>
 
               <div className="auth-card">
@@ -1225,7 +1225,7 @@ function App() {
                       {authLoading
                         ? 'Please wait...'
                         : authMode === 'login'
-                          ? 'Login to CareerOS'
+                          ? 'Login to Trackfolio'
                           : 'Create account'}
                     </span>
                     <span className="auth-submit-arrow" aria-hidden="true">→</span>
@@ -1253,10 +1253,10 @@ function App() {
     <div className="dashboard">
       <aside className="sidebar">
         <div className="sidebar-brand">
-          <span className="sidebar-brand-mark" aria-hidden="true">C</span>
+          <span className="sidebar-brand-mark" aria-hidden="true">T</span>
           <div className="sidebar-brand-copy">
-            <h2>CareerOS</h2>
-            <span>Your career workspace</span>
+            <h2>Trackfolio</h2>
+            <span>Your career journey, all in one place.</span>
           </div>
         </div>
 
@@ -1281,10 +1281,10 @@ function App() {
           <div className="sidebar-bottom-caption">YOUR SPACE</div>
           <div className="sidebar-user-card">
             <span className="sidebar-user-avatar">
-              {(currentUser?.name || 'C').trim().charAt(0).toUpperCase()}
+              {(currentUser?.name || 'T').trim().charAt(0).toUpperCase()}
             </span>
             <span className="sidebar-user-copy">
-              <strong>{currentUser?.name || 'CareerOS user'}</strong>
+              <strong>{currentUser?.name || 'Trackfolio user'}</strong>
               <small>Personal workspace</small>
             </span>
             <span className="sidebar-user-status" title="Signed in" />
@@ -1295,13 +1295,13 @@ function App() {
       <div className="main-content">
         <header className="app-topbar">
           <div className="topbar-copy">
-            <div className="topbar-eyebrow">CAREEROS <span>/</span> WORKSPACE</div>
+            <div className="topbar-eyebrow">TRACKFOLIO <span>/</span> WORKSPACE</div>
             <h1>
               {activePage === 'Dashboard'
-                ? 'Welcome to CareerOS'
+                ? 'Welcome to Trackfolio'
                 : activePage}
             </h1>
-            <p>Your personal career management platform.</p>
+            <p>Your career journey, all in one place.</p>
           </div>
 
           <div className="topbar-actions">
@@ -1340,7 +1340,7 @@ function App() {
         )}
 
         {loading ? (
-          <p className="loading-message">Loading your CareerOS data...</p>
+          <p className="loading-message">Loading your Trackfolio data...</p>
         ) : (
           <main key={activePage} className="dashboard-page-transition page-content">
 
@@ -2037,7 +2037,7 @@ function App() {
               <section className="analytics-page">
                 <div className="section-heading">
                   <h2>Career Analytics</h2>
-                  <p>Insights and statistics based on your CareerOS activity.</p>
+                  <p>Insights and statistics based on your Trackfolio activity.</p>
                 </div>
 
                 <section className="stats-container">
@@ -2278,7 +2278,7 @@ function App() {
                     <StatCard title="Resume Versions" value={resumes.length} />
                   </div>
                   <p style={{ color: 'var(--analytics-muted)', fontSize: '13px' }}>
-                    Analytics are calculated from the data saved in your CareerOS account.
+                    Analytics are calculated from the data saved in your Trackfolio account.
                   </p>
                 </section>
               </section>
@@ -2414,7 +2414,7 @@ function App() {
                       <div className="settings-card-heading">
                         <div>
                           <h3>App Preferences</h3>
-                          <p>Choose how CareerOS looks and handles preferences.</p>
+                          <p>Choose how Trackfolio looks and handles preferences.</p>
                         </div>
                         <span className="settings-icon">03</span>
                       </div>
@@ -2460,7 +2460,7 @@ function App() {
                       <div className="settings-card-heading">
                         <div>
                           <h3>Account Information</h3>
-                          <p>Overview of your CareerOS account.</p>
+                          <p>Overview of your Trackfolio account.</p>
                         </div>
                         <span className="settings-icon">04</span>
                       </div>
@@ -2494,7 +2494,7 @@ function App() {
                     <section className="settings-card settings-logout-card">
                       <div>
                         <h3>Sign Out</h3>
-                        <p>Sign out of your CareerOS account on this device.</p>
+                        <p>Sign out of your Trackfolio account on this device.</p>
                       </div>
 
                       <button

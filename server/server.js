@@ -188,7 +188,7 @@ function authenticateToken(req, res, next) {
 
 app.get('/api/health', (req, res) => {
   res.json({
-    message: 'CareerOS backend is running!',
+    message: 'Trackfolio backend is running!',
     status: 'OK'
   })
 })
@@ -1315,7 +1315,7 @@ app.use((err, req, res, next) => {
 // ========================================
 
 const server = app.listen(PORT, () => {
-  console.log(`CareerOS backend running at http://localhost:${PORT}`)
+  console.log(`Trackfolio backend running at http://localhost:${PORT}`)
 })
 
 // ========================================
@@ -1323,7 +1323,7 @@ const server = app.listen(PORT, () => {
 // ========================================
 
 async function shutdown() {
-  console.log('\nShutting down CareerOS backend...')
+  console.log('\nShutting down Trackfolio backend...')
 
   server.close(async () => {
     await prisma.$disconnect()

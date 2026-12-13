@@ -1,6 +1,8 @@
-# CareerOS — Smart Career Management Platform
+# Trackfolio — Career Management Platform
 
-CareerOS is a full-stack career management platform designed to help students and job seekers organize their job applications, track interview progress, manage resumes, and stay on top of important career-related deadlines.
+**Your career journey, all in one place.**
+
+Trackfolio is a full-stack career management platform designed to help students and job seekers organize their job applications, track interview progress, manage resumes, and stay on top of important career-related deadlines.
 
 ## Features
 
@@ -32,7 +34,7 @@ CareerOS is a full-stack career management platform designed to help students an
 ## Project Structure
 
 ```text
-CareerOS/
+Trackfolio/
 ├── client/
 │   ├── public/
 │   └── src/
@@ -65,8 +67,8 @@ CareerOS/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/shantipriya-2005/CareerOS.git
-cd CareerOS
+git clone https://github.com/shantipriya-2005/CareerOS.git Trackfolio
+cd Trackfolio
 ```
 
 ### 2. Set up the backend
@@ -150,4 +152,4 @@ GitHub: [shantipriya-2005](https://github.com/shantipriya-2005)
 
 ---
 
-*CareerOS is an independent full-stack development project built to improve career organization and job application management.*
+*Trackfolio is an independent full-stack development project. Your career journey, all in one place.*

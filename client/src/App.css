@@ -1042,7 +1042,7 @@ textarea {
 
 
 /* =========================================
-   CAREEROS — PREMIUM SETTINGS REDESIGN
+   TRACKFOLIO — PREMIUM SETTINGS REDESIGN
 ========================================= */
 
 .settings-page {
@@ -1411,7 +1411,7 @@ body[data-theme="dark"] .settings-logout-card {
     padding: 22px 19px;
   }
 }
-/* CAREEROS SETTINGS — FORCE VERTICAL LAYOUT */
+/* TRACKFOLIO SETTINGS — FORCE VERTICAL LAYOUT */
 
 .settings-page {
   display: grid !important;
@@ -1485,7 +1485,7 @@ body[data-theme="dark"] .settings-logout-card {
 }
 
 /* =========================================================
-   CAREEROS — GLOBAL THEME SYSTEM
+   TRACKFOLIO — GLOBAL THEME SYSTEM
    Light: Sage & Vanilla
    Dark:  Mocha & Rose
 
@@ -2030,7 +2030,7 @@ textarea {
 }
 
 /* =========================================================
-   CAREEROS — ANALYTICS CONTRAST FINISHING PASS
+   TRACKFOLIO — ANALYTICS CONTRAST FINISHING PASS
    Appended after all existing rules so theme colours win.
    Keeps existing page layout and chart dimensions unchanged.
 ========================================================= */
@@ -2309,7 +2309,7 @@ body[data-theme="dark"] {
 
 
 /* =========================================================
-   CAREEROS AUTHENTICATION — OCEAN BREEZE
+   TRACKFOLIO AUTHENTICATION — OCEAN BREEZE
    Independent of the dashboard's Sage & Vanilla / Mocha & Rose themes.
    ========================================================= */
 
@@ -3139,7 +3139,7 @@ body[data-theme="dark"] {
 }
 
 /* =========================================================
-   CAREEROS — DASHBOARD MOTION & ATMOSPHERE
+   TRACKFOLIO — DASHBOARD MOTION & ATMOSPHERE
    Theme-aware animation pass for Sage & Vanilla / Mocha & Rose.
    Keeps the existing dashboard layout and components intact.
 ========================================================= */
@@ -3165,7 +3165,7 @@ body[data-theme="dark"] {
   border-radius: 28px;
   background-size: 150% 150%;
   transform-origin: center;
-  animation: careerosAmbientDrift 25s ease-in-out infinite alternate;
+  animation: trackfolioAmbientDrift 25s ease-in-out infinite alternate;
 }
 
 .main-content > * {
@@ -3190,7 +3190,7 @@ body[data-theme="dark"] .main-content::before {
     radial-gradient(ellipse at 60% 94%, rgba(169, 130, 114, 0.11), transparent 36%);
 }
 
-@keyframes careerosAmbientDrift {
+@keyframes trackfolioAmbientDrift {
   0% {
     transform: translate3d(-0.5%, -0.3%, 0) scale(1);
     background-position: 0% 15%;
@@ -3203,11 +3203,11 @@ body[data-theme="dark"] .main-content::before {
 
 /* Page changes: quick, quiet entrance. */
 .dashboard-page-transition {
-  animation: careerosPageEnter 420ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  animation: trackfolioPageEnter 420ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
   transform-origin: top center;
 }
 
-@keyframes careerosPageEnter {
+@keyframes trackfolioPageEnter {
   from {
     opacity: 0;
     transform: translateY(9px);
@@ -3228,7 +3228,7 @@ body[data-theme="dark"] .main-content::before {
   font-size: 13px !important;
   font-weight: 600;
   letter-spacing: 0.01em;
-  animation: careerosMottoIn 650ms 180ms ease both;
+  animation: trackfolioMottoIn 650ms 180ms ease both;
 }
 
 .dashboard-motto span {
@@ -3241,22 +3241,22 @@ body[data-theme="dark"] .main-content::before {
   color: var(--primary-strong);
   background: var(--surface-soft);
   font-size: 11px;
-  animation: careerosMottoSparkle 3.8s ease-in-out infinite;
+  animation: trackfolioMottoSparkle 3.8s ease-in-out infinite;
 }
 
-@keyframes careerosMottoIn {
+@keyframes trackfolioMottoIn {
   from { opacity: 0; transform: translateY(5px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes careerosMottoSparkle {
+@keyframes trackfolioMottoSparkle {
   0%, 100% { transform: rotate(0deg) scale(1); }
   50% { transform: rotate(18deg) scale(1.08); }
 }
 
 /* Stat cards arrive in a gentle stagger; numeric values use tabular figures. */
 .stats-container > .stat-card {
-  animation: careerosCardEnter 560ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  animation: trackfolioCardEnter 560ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
 }
 
 .stats-container > .stat-card:nth-child(1) { animation-delay: 40ms; }
@@ -3264,7 +3264,7 @@ body[data-theme="dark"] .main-content::before {
 .stats-container > .stat-card:nth-child(3) { animation-delay: 160ms; }
 .stats-container > .stat-card:nth-child(4) { animation-delay: 220ms; }
 
-@keyframes careerosCardEnter {
+@keyframes trackfolioCardEnter {
   from {
     opacity: 0;
     transform: translateY(13px) scale(0.985);
@@ -3414,7 +3414,7 @@ body[data-theme="dark"] .placeholder-card:hover {
 }
 
 .upcoming-list .upcoming-item {
-  animation: careerosCardEnter 440ms ease both;
+  animation: trackfolioCardEnter 440ms ease both;
 }
 
 .upcoming-list .upcoming-item:nth-child(2) { animation-delay: 55ms; }
@@ -3427,20 +3427,20 @@ body[data-theme="dark"] .placeholder-card:hover {
 .settings-card,
 .settings-success,
 .settings-error {
-  animation: careerosModalIn 360ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  animation: trackfolioModalIn 360ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
 }
 
-@keyframes careerosModalIn {
+@keyframes trackfolioModalIn {
   from { opacity: 0; transform: translateY(9px) scale(0.99); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 /* Calendar: month changes remount the keyed calendar card for a short reveal. */
 .calendar-card {
-  animation: careerosCalendarIn 360ms ease both;
+  animation: trackfolioCalendarIn 360ms ease both;
 }
 
-@keyframes careerosCalendarIn {
+@keyframes trackfolioCalendarIn {
   from { opacity: 0.55; transform: translateY(5px); }
   to { opacity: 1; transform: translateY(0); }
 }
@@ -3457,22 +3457,22 @@ body[data-theme="dark"] .placeholder-card:hover {
 }
 
 .calendar-day.selected-day .day-number {
-  animation: careerosDateSelect 260ms ease both;
+  animation: trackfolioDateSelect 260ms ease both;
 }
 
-@keyframes careerosDateSelect {
+@keyframes trackfolioDateSelect {
   0% { transform: scale(0.86); }
   70% { transform: scale(1.08); }
   100% { transform: scale(1); }
 }
 
 .calendar-event-markers .calendar-event {
-  animation: careerosEventMarkerIn 280ms ease both;
+  animation: trackfolioEventMarkerIn 280ms ease both;
 }
 
 .calendar-event-markers .calendar-event:nth-child(2) { animation-delay: 55ms; }
 
-@keyframes careerosEventMarkerIn {
+@keyframes trackfolioEventMarkerIn {
   from { opacity: 0; transform: translateX(-4px); }
   to { opacity: 1; transform: translateX(0); }
 }
@@ -3481,22 +3481,22 @@ body[data-theme="dark"] .placeholder-card:hover {
 .analytics-page .analytics-chart-bar {
   transform: scaleY(0.04);
   transform-origin: bottom center;
-  animation: careerosChartBarGrow 850ms cubic-bezier(0.2, 0.75, 0.25, 1) forwards;
+  animation: trackfolioChartBarGrow 850ms cubic-bezier(0.2, 0.75, 0.25, 1) forwards;
 }
 
 .analytics-page .analytics-chart-bar:nth-of-type(1) { animation-delay: 50ms; }
 
-@keyframes careerosChartBarGrow {
+@keyframes trackfolioChartBarGrow {
   to { transform: scaleY(1); }
 }
 
 .analytics-status-fill {
   transform: scaleX(0);
   transform-origin: left center;
-  animation: careerosStatusFill 900ms 120ms cubic-bezier(0.2, 0.75, 0.25, 1) forwards;
+  animation: trackfolioStatusFill 900ms 120ms cubic-bezier(0.2, 0.75, 0.25, 1) forwards;
 }
 
-@keyframes careerosStatusFill {
+@keyframes trackfolioStatusFill {
   to { transform: scaleX(1); }
 }
 
@@ -3505,10 +3505,10 @@ body[data-theme="dark"] .placeholder-card:hover {
 .error-message,
 .settings-success,
 .settings-error {
-  animation: careerosNoticeIn 300ms ease both;
+  animation: trackfolioNoticeIn 300ms ease both;
 }
 
-@keyframes careerosNoticeIn {
+@keyframes trackfolioNoticeIn {
   from { opacity: 0; transform: translateY(-6px); }
   to { opacity: 1; transform: translateY(0); }
 }
@@ -3584,7 +3584,7 @@ body[data-theme="dark"] .resume-download:hover {
 }
 
 /* =========================================================
-   CAREEROS — LIGHT THEME TEXT CONTRAST REFINEMENT
+   TRACKFOLIO — LIGHT THEME TEXT CONTRAST REFINEMENT
    Keeps Sage & Vanilla colours; darkens text only for easier reading.
    ========================================================= */
 body,
@@ -3664,7 +3664,7 @@ body[data-theme="light"] .dashboard-motto {
 }
 
 /* =========================================================
-   CAREEROS — FINAL CAREER BACKGROUNDS
+   TRACKFOLIO — FINAL CAREER BACKGROUNDS
    Light: Mint Progress — sage / vanilla, upward career path.
    Dark: Rose Galaxy — mocha / plum, rose progress lights.
    The artwork spans the full workspace and stays behind content.
@@ -3703,7 +3703,7 @@ body[data-theme="light"] .dashboard-motto {
   background-size: 100% 100%, 150% 150%, 100% 100%;
   transform-origin: center;
   will-change: background-position, filter;
-  animation: careerosMintAtmosphere 32s ease-in-out infinite alternate;
+  animation: trackfolioMintAtmosphere 32s ease-in-out infinite alternate;
 }
 
 body[data-theme="light"] .main-content::before,
@@ -3721,7 +3721,7 @@ body[data-theme="dark"] .main-content::before {
     radial-gradient(ellipse at 82% 18%, rgba(199, 104, 139, 0.25), transparent 36%),
     linear-gradient(135deg, #21171D 0%, #2A1D25 48%, #34212C 100%);
   background-position: center top, 82% 12%, center;
-  animation-name: careerosRoseGalaxyDrift;
+  animation-name: trackfolioRoseGalaxyDrift;
 }
 
 /* A very soft moving highlight travels through the background only. */
@@ -3735,7 +3735,7 @@ body[data-theme="dark"] .main-content::before {
   background: linear-gradient(112deg, transparent 0%, rgba(255,255,255,0.22) 47%, transparent 59%);
   background-size: 240% 100%;
   background-position: 120% 0;
-  animation: careerosBackgroundLightPass 28s ease-in-out infinite;
+  animation: trackfolioBackgroundLightPass 28s ease-in-out infinite;
 }
 
 body[data-theme="dark"] .main-content::after {
@@ -3748,17 +3748,17 @@ body[data-theme="dark"] .main-content::after {
   z-index: 1;
 }
 
-@keyframes careerosMintAtmosphere {
+@keyframes trackfolioMintAtmosphere {
   0% { background-position: center top, 78% 8%, center; filter: saturate(0.98); }
   100% { background-position: center 1.2%, 88% 18%, center; filter: saturate(1.08); }
 }
 
-@keyframes careerosRoseGalaxyDrift {
+@keyframes trackfolioRoseGalaxyDrift {
   0% { background-position: center top, 84% 10%, center; filter: saturate(0.98); }
   100% { background-position: center 1.2%, 72% 20%, center; filter: saturate(1.12); }
 }
 
-@keyframes careerosBackgroundLightPass {
+@keyframes trackfolioBackgroundLightPass {
   0%, 18% { background-position: 120% 0; opacity: 0.04; }
   52% { opacity: 0.16; }
   82%, 100% { background-position: -120% 0; opacity: 0.04; }
@@ -3777,7 +3777,7 @@ body[data-theme="dark"] .main-content::after {
   border-radius: 0;
   background: transparent;
   color: #36523B !important;
-  animation: careerosQuoteEnter 520ms ease both;
+  animation: trackfolioQuoteEnter 520ms ease both;
 }
 
 .dashboard-quote p {
@@ -3786,7 +3786,7 @@ body[data-theme="dark"] .main-content::after {
   font-size: 13px !important;
   font-weight: 650;
   line-height: 1.55;
-  animation: careerosQuoteTextIn 560ms ease both;
+  animation: trackfolioQuoteTextIn 560ms ease both;
 }
 
 body[data-theme="light"] .dashboard-quote p {
@@ -3801,7 +3801,7 @@ body[data-theme="dark"] .dashboard-quote p {
   flex: 0 0 auto;
   color: #648D63;
   font-size: 14px;
-  animation: careerosQuoteSparkle 4s ease-in-out infinite;
+  animation: trackfolioQuoteSparkle 4s ease-in-out infinite;
 }
 
 body[data-theme="dark"] .dashboard-quote {
@@ -3813,17 +3813,17 @@ body[data-theme="dark"] .dashboard-quote-symbol {
   color: #E6A1B6;
 }
 
-@keyframes careerosQuoteEnter {
+@keyframes trackfolioQuoteEnter {
   from { opacity: 0; transform: translateY(7px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes careerosQuoteTextIn {
+@keyframes trackfolioQuoteTextIn {
   from { opacity: 0; transform: translateX(7px); }
   to { opacity: 1; transform: translateX(0); }
 }
 
-@keyframes careerosQuoteSparkle {
+@keyframes trackfolioQuoteSparkle {
   0%, 100% { transform: scale(1); opacity: 0.75; }
   50% { transform: scale(1.18); opacity: 1; }
 }
@@ -3883,7 +3883,7 @@ body[data-theme="light"] .stat-card p {
 }
 
 /* =========================================================
-   CAREEROS — PEACH, BLUSH & LAVENDER LIGHT THEME
+   TRACKFOLIO — PEACH, BLUSH & LAVENDER LIGHT THEME
    Full-workspace abstract career-growth background.
    Keeps all dashboard content above the artwork.
    ========================================================= */
@@ -3937,7 +3937,7 @@ body[data-theme="light"] .main-content::before {
   background-repeat: no-repeat, no-repeat, no-repeat, no-repeat;
   background-size: 100% 100%, 75% 72%, 72% 74%, 100% 100%;
   background-position: center center, 4% 8%, 96% 8%, center center;
-  animation: careerosPeachLavenderDrift 30s ease-in-out infinite alternate;
+  animation: trackfolioPeachLavenderDrift 30s ease-in-out infinite alternate;
   will-change: background-position, filter;
 }
 
@@ -3951,7 +3951,7 @@ body[data-theme="light"] .main-content::after {
   background: linear-gradient(112deg, transparent 0%, rgba(255,255,255,0.54) 46%, rgba(236,211,235,0.16) 53%, transparent 66%);
   background-size: 230% 100%;
   background-position: 120% 0;
-  animation: careerosPeachLightPass 26s ease-in-out infinite;
+  animation: trackfolioPeachLightPass 26s ease-in-out infinite;
 }
 
 body[data-theme="light"] .main-content > * {
@@ -3959,7 +3959,7 @@ body[data-theme="light"] .main-content > * {
   z-index: 1;
 }
 
-@keyframes careerosPeachLavenderDrift {
+@keyframes trackfolioPeachLavenderDrift {
   0% {
     background-position: center center, 0% 8%, 100% 8%, center center;
     filter: saturate(0.98) brightness(1);
@@ -3970,7 +3970,7 @@ body[data-theme="light"] .main-content > * {
   }
 }
 
-@keyframes careerosPeachLightPass {
+@keyframes trackfolioPeachLightPass {
   0%, 18% { background-position: 120% 0; opacity: 0.035; }
   52% { opacity: 0.14; }
   82%, 100% { background-position: -120% 0; opacity: 0.035; }
@@ -4029,7 +4029,7 @@ body[data-theme="light"] .dashboard-quote {
 body[data-theme="light"] .dashboard-quote p { color: #55445A !important; }
 body[data-theme="light"] .dashboard-quote-symbol { color: #9873A5 !important; }
 
-/* The left navigation remains the existing deep-green CareerOS sidebar. */
+/* The left navigation remains the existing deep-green Trackfolio sidebar. */
 body[data-theme="light"] .sidebar {
   background: #34483B !important;
 }
@@ -4051,7 +4051,7 @@ body[data-theme="light"] .sidebar {
 
 
 /* =========================================================
-   CAREEROS — PEACH/LAVENDER SIDEBAR + QUICK THEME SWITCH
+   TRACKFOLIO — PEACH/LAVENDER SIDEBAR + QUICK THEME SWITCH
    ========================================================= */
 
 /* Match the light-mode sidebar to the peach, blush and lavender palette. */
@@ -4152,7 +4152,7 @@ body[data-theme="dark"] .theme-switch-button:hover {
   }
 }
 /* ================================================================
-   CAREEROS — EDITORIAL WORKSPACE REDESIGN
+   TRACKFOLIO — EDITORIAL WORKSPACE REDESIGN
    Typeface: Plus Jakarta Sans + Inter
    Layout: structured navigation, utility topbar, page-specific grids
    Existing themes, API behaviour and application state are preserved.
