@@ -1,7 +1,7 @@
 ﻿import { useEffect, useState } from 'react'
 import './App.css'
 
-const SERVER = (import.meta.env.VITE_API_URL || 'http://localhost:5000').replace(/\/$/, '')
+const SERVER = (import.meta.env.VITE_API_URL || 'https://careeros-backend-shantipriya.onrender.com').replace(/\/$/, '')
 const API = `${SERVER}/api`
 
 const pages = [
