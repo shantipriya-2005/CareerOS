@@ -4,6 +4,31 @@ import './App.css'
 const SERVER = (import.meta.env.VITE_API_URL || 'https://careeros-backend-shantipriya.onrender.com').replace(/\/$/, '')
 const API = `${SERVER}/api`
 
+const careerMotivationQuotes = [
+  'Every application is a step towards the right opportunity.',
+  'Small progress today creates stronger possibilities tomorrow.',
+  'Build your skills, trust your preparation, and keep moving forward.',
+  'Your next opportunity starts with the effort you make today.',
+  'Consistency turns career goals into real progress.',
+  'Prepare with purpose. Apply with confidence.',
+  'Every interview is a chance to learn and move closer.',
+  'Keep learning. Your future is taking shape.',
+  'Progress is built one thoughtful step at a time.',
+  'Show up, keep improving, and let the results follow.',
+  'A stronger career is built one step at a time.',
+  'Make today count for the opportunities you want tomorrow.',
+  'Your goals deserve your patience, effort, and attention.',
+  'One thoughtful application can open a new door.',
+  'Skills grow with practice. Confidence grows with action.',
+  'Keep your focus on progress, not perfection.',
+  'Every skill you build expands your possibilities.',
+  'You are closer than you think. Keep taking the next step.',
+  'Turn preparation into confidence and confidence into action.',
+  'Your career is a journey. Make each step count.',
+  'Be curious, stay consistent, and keep creating opportunities.',
+  'The effort you invest today becomes the strength you use tomorrow.'
+]
+
 const pages = [
   'Dashboard',
   'My Applications',
@@ -67,10 +92,50 @@ async function apiRequest(endpoint, options = {}) {
 }
 
 function StatCard({ title, value, description }) {
+  const numericValue = typeof value === 'number' ? value : null
+  const [displayValue, setDisplayValue] = useState(
+    numericValue === null ? value : 0
+  )
+
+  useEffect(() => {
+    if (numericValue === null) {
+      setDisplayValue(value)
+      return
+    }
+
+    const reduceMotion = Boolean(
+      window.matchMedia && window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+      ).matches
+    )
+
+    if (reduceMotion) {
+      setDisplayValue(numericValue)
+      return
+    }
+
+    let frameId
+    const duration = 850
+    const startTime = performance.now()
+
+    function animate(now) {
+      const progress = Math.min((now - startTime) / duration, 1)
+      const easedProgress = 1 - Math.pow(1 - progress, 3)
+      setDisplayValue(Math.round(numericValue * easedProgress))
+
+      if (progress < 1) {
+        frameId = requestAnimationFrame(animate)
+      }
+    }
+
+    frameId = requestAnimationFrame(animate)
+    return () => cancelAnimationFrame(frameId)
+  }, [numericValue, value])
+
   return (
     <div className="stat-card">
       <h3>{title}</h3>
-      <p>{value}</p>
+      <p className="stat-card-value" aria-live="off">{displayValue}</p>
       {description && <small>{description}</small>}
     </div>
   )
@@ -78,6 +143,22 @@ function StatCard({ title, value, description }) {
 
 function App() {
   const [activePage, setActivePage] = useState('Dashboard')
+  const [motivationQuote, setMotivationQuote] = useState(careerMotivationQuotes[0])
+
+  useEffect(() => {
+    if (activePage !== 'Dashboard') return
+
+    const previousQuote = localStorage.getItem('careeros_last_motivation_quote')
+    const availableQuotes = careerMotivationQuotes.filter(
+      quote => quote !== previousQuote
+    )
+    const nextQuote = availableQuotes[
+      Math.floor(Math.random() * availableQuotes.length)
+    ] || careerMotivationQuotes[0]
+
+    setMotivationQuote(nextQuote)
+    localStorage.setItem('careeros_last_motivation_quote', nextQuote)
+  }, [activePage])
 
   const [token, setToken] = useState(
     () => localStorage.getItem('careeros_token') || ''
@@ -153,6 +234,9 @@ function App() {
   const [settingsTheme, setSettingsTheme] = useState(
     () => localStorage.getItem('careeros_theme') || 'light'
   )
+  useEffect(() => {
+  document.body.dataset.theme = settingsTheme
+}, [settingsTheme])
   const [emailNotifications, setEmailNotifications] = useState(
     () => localStorage.getItem('careeros_notifications') !== 'false'
   )
@@ -908,194 +992,247 @@ function App() {
   // Authentication screen
   if (!token) {
     return (
-      <div style={{
-        minHeight: '100vh',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: '24px',
-        background: 'linear-gradient(135deg, #eef2ff, #f8fafc)'
-      }}>
-        <div style={{
-          width: '100%',
-          maxWidth: '430px',
-          background: '#ffffff',
-          padding: '36px',
-          borderRadius: '18px',
-          boxShadow: '0 18px 50px rgba(38, 59, 99, 0.12)'
-        }}>
-          <div style={{ textAlign: 'center', marginBottom: '28px' }}>
-            <h1 style={{ margin: '0 0 8px', color: '#263b63', fontSize: '30px' }}>
-              CareerOS
-            </h1>
-            <p style={{ margin: 0, color: '#64748b' }}>
-              Your personal career management platform
-            </p>
-          </div>
+      <div className="auth-screen">
+        <div className="auth-layout">
+          <section className="auth-visual" aria-label="CareerOS introduction">
+            <div className="auth-visual-glow auth-glow-one" />
+            <div className="auth-visual-glow auth-glow-two" />
+            <div className="auth-sun" />
 
-          <div style={{
-            display: 'flex',
-            gap: '8px',
-            marginBottom: '24px',
-            padding: '5px',
-            background: '#f1f5f9',
-            borderRadius: '10px'
-          }}>
-            <button
-              type="button"
-              onClick={() => {
-                setAuthMode('login')
-                setAuthError('')
-                setAuthMessage('')
-              }}
-              style={{
-                flex: 1,
-                padding: '11px',
-                border: 0,
-                borderRadius: '8px',
-                cursor: 'pointer',
-                background: authMode === 'login' ? '#ffffff' : 'transparent',
-                color: '#263b63',
-                fontWeight: 600
-              }}
+            <svg
+              className="auth-ocean-art"
+              viewBox="0 0 1100 760"
+              preserveAspectRatio="xMidYMax slice"
+              aria-hidden="true"
+              focusable="false"
             >
-              Login
-            </button>
+              <defs>
+                <linearGradient id="auth-wave-back" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#66D5D7" stopOpacity=".48" />
+                  <stop offset="100%" stopColor="#0B7895" stopOpacity=".9" />
+                </linearGradient>
+                <linearGradient id="auth-wave-mid" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stopColor="#B2F0E9" stopOpacity=".66" />
+                  <stop offset="48%" stopColor="#22AFC0" stopOpacity=".76" />
+                  <stop offset="100%" stopColor="#08617F" stopOpacity=".94" />
+                </linearGradient>
+                <linearGradient id="auth-wave-front" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#167E9A" />
+                  <stop offset="100%" stopColor="#04354F" />
+                </linearGradient>
+                <linearGradient id="auth-wave-highlight" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stopColor="#D5FFF7" stopOpacity="0" />
+                  <stop offset="48%" stopColor="#C8FFF4" stopOpacity=".72" />
+                  <stop offset="100%" stopColor="#8BE8E8" stopOpacity="0" />
+                </linearGradient>
+              </defs>
 
-            <button
-              type="button"
-              onClick={() => {
-                setAuthMode('register')
-                setAuthError('')
-                setAuthMessage('')
-              }}
-              style={{
-                flex: 1,
-                padding: '11px',
-                border: 0,
-                borderRadius: '8px',
-                cursor: 'pointer',
-                background: authMode === 'register' ? '#ffffff' : 'transparent',
-                color: '#263b63',
-                fontWeight: 600
-              }}
-            >
-              Create account
-            </button>
-          </div>
+              <path
+                className="auth-wave auth-wave-back"
+                fill="url(#auth-wave-back)"
+                d="M0 300 C170 210 265 275 410 230 C555 185 630 255 770 205 C900 158 1010 190 1100 145 L1100 760 L0 760 Z"
+              />
+              <path
+                className="auth-wave auth-wave-middle"
+                fill="url(#auth-wave-mid)"
+                d="M0 390 C145 335 240 370 350 325 C495 265 580 345 710 295 C865 235 970 285 1100 230 L1100 760 L0 760 Z"
+              />
+              <path
+                className="auth-wave auth-wave-front"
+                fill="url(#auth-wave-front)"
+                d="M0 480 C150 425 260 470 390 425 C535 375 660 455 790 395 C925 335 1010 380 1100 350 L1100 760 L0 760 Z"
+              />
+              <path
+                className="auth-wave-line"
+                fill="none"
+                stroke="url(#auth-wave-highlight)"
+                strokeWidth="5"
+                d="M-30 402 C145 338 240 382 360 330 C505 268 580 355 720 300 C860 245 980 295 1135 220"
+              />
+              <path
+                className="auth-wave-line auth-wave-line-two"
+                fill="none"
+                stroke="#B8F5F0"
+                strokeOpacity=".25"
+                strokeWidth="2"
+                d="M-30 515 C140 460 250 500 405 455 C555 410 665 490 815 430 C945 380 1030 415 1135 385"
+              />
+            </svg>
 
-          {authError && (
-            <p role="alert" style={{
-              padding: '11px 13px',
-              color: '#b91c1c',
-              background: '#fef2f2',
-              borderRadius: '8px',
-              fontSize: '14px'
-            }}>
-              {authError}
-            </p>
-          )}
+            <div className="auth-visual-content">
+              <div className="auth-brand">
+                <span className="auth-brand-mark">C</span>
+                <span>CareerOS</span>
+              </div>
 
-          {authMessage && (
-            <p role="status" style={{
-              padding: '11px 13px',
-              color: '#166534',
-              background: '#f0fdf4',
-              borderRadius: '8px',
-              fontSize: '14px'
-            }}>
-              {authMessage}
-            </p>
-          )}
+              <div className="auth-hero-copy">
+                <span className="auth-eyebrow">YOUR NEXT CHAPTER STARTS HERE</span>
+                <h1>
+                  Plan Today for a
+                  <span>Better Tomorrow.</span>
+                </h1>
+                <p>Your personal career management platform.</p>
+                <div className="auth-hero-rule">
+                  <span />
+                  <span />
+                  <span />
+                </div>
+              </div>
 
-          <form
-            onSubmit={handleAuthSubmit}
-            style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}
-          >
-            {authMode === 'register' && (
-              <>
-                <label htmlFor="auth-name">Full name</label>
-                <input
-                  id="auth-name"
-                  type="text"
-                  value={authData.name}
-                  onChange={event => setAuthData(previous => ({
-                    ...previous,
-                    name: event.target.value
-                  }))}
-                  required
-                  placeholder="Enter your name"
-                  autoComplete="name"
-                  style={authInputStyle}
-                />
-              </>
-            )}
+              <div className="auth-visual-footer">
+                <span>CAREER GOALS</span>
+                <i />
+                <span>APPLICATIONS</span>
+                <i />
+                <span>OPPORTUNITIES</span>
+              </div>
+            </div>
+          </section>
 
-            <label htmlFor="auth-email">Email address</label>
-            <input
-              id="auth-email"
-              type="email"
-              value={authData.email}
-              onChange={event => setAuthData(previous => ({
-                ...previous,
-                email: event.target.value
-              }))}
-              required
-              placeholder="you@example.com"
-              autoComplete="email"
-              style={authInputStyle}
-            />
+          <section className="auth-form-side" aria-label="Account access">
+            <div className="auth-form-wrap">
+              <div className="auth-mobile-brand">
+                <span className="auth-brand-mark">C</span>
+                <span>CareerOS</span>
+              </div>
 
-            <label htmlFor="auth-password">Password</label>
-            <input
-              id="auth-password"
-              type="password"
-              value={authData.password}
-              onChange={event => setAuthData(previous => ({
-                ...previous,
-                password: event.target.value
-              }))}
-              required
-              minLength={8}
-              placeholder="Enter your password"
-              autoComplete={
-                authMode === 'login' ? 'current-password' : 'new-password'
-              }
-              style={authInputStyle}
-            />
+              <div className="auth-card">
+                <div className="auth-card-topline">
+                  <span className="auth-card-kicker">
+                    {authMode === 'login' ? 'WELCOME BACK' : 'GET STARTED'}
+                  </span>
+                  <span className="auth-card-dot" />
+                </div>
 
-            <button
-              type="submit"
-              disabled={authLoading}
-              style={{
-                marginTop: '10px',
-                padding: '13px',
-                border: 0,
-                borderRadius: '8px',
-                background: '#263b63',
-                color: '#ffffff',
-                fontWeight: 700,
-                fontSize: '15px',
-                cursor: authLoading ? 'wait' : 'pointer',
-                opacity: authLoading ? 0.7 : 1
-              }}
-            >
-              {authLoading
-                ? 'Please wait...'
-                : authMode === 'login'
-                  ? 'Login to CareerOS'
-                  : 'Create account'}
-            </button>
-          </form>
+                <div className="auth-card-heading">
+                  <h2>{authMode === 'login' ? 'Sign in' : 'Create your account'}</h2>
+                  <p>
+                    {authMode === 'login'
+                      ? 'Pick up where your career journey left off.'
+                      : 'Start organizing your next career move.'}
+                  </p>
+                </div>
 
-          <p style={{
-            margin: '22px 0 0',
-            textAlign: 'center',
-            color: '#94a3b8',
-            fontSize: '12px'
-          }}>
-            Secure sign-in powered by JWT authentication
-          </p>
+                <div className="auth-tabs" role="tablist" aria-label="Authentication options">
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={authMode === 'login'}
+                    className={`auth-tab ${authMode === 'login' ? 'active' : ''}`}
+                    onClick={() => {
+                      setAuthMode('login')
+                      setAuthError('')
+                      setAuthMessage('')
+                    }}
+                  >
+                    Login
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={authMode === 'register'}
+                    className={`auth-tab ${authMode === 'register' ? 'active' : ''}`}
+                    onClick={() => {
+                      setAuthMode('register')
+                      setAuthError('')
+                      setAuthMessage('')
+                    }}
+                  >
+                    Create account
+                  </button>
+                </div>
+
+                {authError && (
+                  <p className="auth-feedback auth-feedback-error" role="alert">
+                    <span className="auth-feedback-icon">!</span>
+                    {authError}
+                  </p>
+                )}
+
+                {authMessage && (
+                  <p className="auth-feedback auth-feedback-success" role="status">
+                    <span className="auth-feedback-icon">✓</span>
+                    {authMessage}
+                  </p>
+                )}
+
+                <form className="auth-form" onSubmit={handleAuthSubmit}>
+                  {authMode === 'register' && (
+                    <div className="auth-field">
+                      <label htmlFor="auth-name">Full name</label>
+                      <input
+                        id="auth-name"
+                        type="text"
+                        value={authData.name}
+                        onChange={event => setAuthData(previous => ({
+                          ...previous,
+                          name: event.target.value
+                        }))}
+                        required
+                        placeholder="Enter your name"
+                        autoComplete="name"
+                      />
+                    </div>
+                  )}
+
+                  <div className="auth-field">
+                    <label htmlFor="auth-email">Email address</label>
+                    <input
+                      id="auth-email"
+                      type="email"
+                      value={authData.email}
+                      onChange={event => setAuthData(previous => ({
+                        ...previous,
+                        email: event.target.value
+                      }))}
+                      required
+                      placeholder="you@example.com"
+                      autoComplete="email"
+                    />
+                  </div>
+
+                  <div className="auth-field">
+                    <label htmlFor="auth-password">Password</label>
+                    <input
+                      id="auth-password"
+                      type="password"
+                      value={authData.password}
+                      onChange={event => setAuthData(previous => ({
+                        ...previous,
+                        password: event.target.value
+                      }))}
+                      required
+                      minLength={8}
+                      placeholder="Enter your password"
+                      autoComplete={
+                        authMode === 'login' ? 'current-password' : 'new-password'
+                      }
+                    />
+                  </div>
+
+                  <button className="auth-submit" type="submit" disabled={authLoading}>
+                    <span>
+                      {authLoading
+                        ? 'Please wait...'
+                        : authMode === 'login'
+                          ? 'Login to CareerOS'
+                          : 'Create account'}
+                    </span>
+                    <span className="auth-submit-arrow" aria-hidden="true">→</span>
+                  </button>
+                </form>
+
+                <div className="auth-card-footer">
+                  <span className="auth-lock-icon" aria-hidden="true">⌑</span>
+                  <span>Secure sign-in powered by JWT authentication</span>
+                </div>
+              </div>
+
+              <p className="auth-side-note">
+                A clearer path to your next opportunity.
+              </p>
+            </div>
+          </section>
         </div>
       </div>
     )
@@ -1137,8 +1274,19 @@ function App() {
             flexWrap: 'wrap',
             marginTop: '10px'
           }}>
+            <button
+              type="button"
+              className="theme-switch-button"
+              onClick={() => handleThemeChange(settingsTheme === 'dark' ? 'light' : 'dark')}
+              aria-label={`Switch to ${settingsTheme === 'dark' ? 'light' : 'dark'} mode`}
+              aria-pressed={settingsTheme === 'dark'}
+              title={`Switch to ${settingsTheme === 'dark' ? 'light' : 'dark'} mode`}
+            >
+              <span aria-hidden="true">{settingsTheme === 'dark' ? '☀' : '☾'}</span>
+              {settingsTheme === 'dark' ? 'Light mode' : 'Dark mode'}
+            </button>
             {currentUser?.name && (
-              <span style={{ color: '#64748b', fontSize: '14px' }}>
+              <span style={{ color: 'var(--text-muted)', fontSize: '14px' }}>
                 Signed in as <strong>{currentUser.name}</strong>
               </span>
             )}
@@ -1162,14 +1310,18 @@ function App() {
         {loading ? (
           <p className="loading-message">Loading your CareerOS data...</p>
         ) : (
-          <main>
+          <main key={activePage} className="dashboard-page-transition">
 
             {/* DASHBOARD */}
             {activePage === 'Dashboard' && (
               <>
-                <div className="section-heading">
+                <div className="section-heading dashboard-welcome">
                   <h2>Dashboard</h2>
                   <p>Welcome back! Let's manage your career journey.</p>
+                  <div className={`dashboard-quote dashboard-quote-${settingsTheme}`} aria-live="polite">
+                    <span className="dashboard-quote-symbol" aria-hidden="true">✦</span>
+                    <p key={motivationQuote}>{motivationQuote}</p>
+                  </div>
                 </div>
 
                 <section className="stats-container">
@@ -1539,7 +1691,7 @@ function App() {
                   </div>
                 </div>
 
-                <div className="calendar-card">
+                <div className="calendar-card" key={`${year}-${month}`}>
                   <div className="calendar-grid calendar-weekdays">
                     {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(day => (
                       <div key={day}>{day}</div>
@@ -1851,32 +2003,35 @@ function App() {
                         <div key={status} style={{
                           padding: '18px',
                           borderRadius: '12px',
-                          background: '#f8fafc',
-                          border: '1px solid #e2e8f0'
+                          background: 'var(--analytics-panel)',
+                          border: '1px solid var(--analytics-panel-border)'
                         }}>
                           <h3 style={{ margin: '0 0 10px', fontSize: '15px' }}>{status}</h3>
                           <p style={{
                             margin: '0 0 12px',
                             fontSize: '26px',
                             fontWeight: 700,
-                            color: '#263b63'
+                            color: 'var(--analytics-text)'
                           }}>
                             {count}
                           </p>
                           <div style={{
                             height: '9px',
-                            background: '#e2e8f0',
+                            background: 'var(--analytics-track)',
                             borderRadius: '20px',
                             overflow: 'hidden'
                           }}>
-                            <div style={{
-                              height: '100%',
-                              width: `${(count / totalApplications) * 100}%`,
-                              background: '#526b9b',
-                              borderRadius: '20px'
-                            }} />
+                            <div
+                              className="analytics-status-fill"
+                              style={{
+                                height: '100%',
+                                width: `${(count / totalApplications) * 100}%`,
+                                background: 'var(--analytics-bar)',
+                                borderRadius: '20px'
+                              }}
+                            />
                           </div>
-                          <small style={{ color: '#64748b' }}>
+                          <small style={{ color: 'var(--analytics-muted)' }}>
                             {Math.round((count / totalApplications) * 100)}% of applications
                           </small>
                         </div>
@@ -1887,7 +2042,7 @@ function App() {
 
                 <section className="applications-section">
                   <h2>Applications Over the Last 6 Months</h2>
-                  <p style={{ color: '#64748b' }}>
+                  <p style={{ color: 'var(--analytics-muted)' }}>
                     Number of applications based on their application dates.
                   </p>
 
@@ -1898,7 +2053,7 @@ function App() {
                     gap: '12px',
                     minHeight: '230px',
                     padding: '20px 10px',
-                    borderBottom: '1px solid #e2e8f0'
+                    borderBottom: '1px solid var(--analytics-panel-border)'
                   }}>
                     {monthlyApplications.map(item => (
                       <div key={item.label} style={{
@@ -1910,18 +2065,18 @@ function App() {
                         gap: '9px',
                         height: '200px'
                       }}>
-                        <strong style={{ color: '#263b63' }}>{item.count}</strong>
-                        <div style={{
+                        <strong className="analytics-chart-count" style={{ color: 'var(--analytics-text)' }}>{item.count}</strong>
+                        <div className="analytics-chart-bar" style={{
                           width: 'min(48px, 80%)',
                           height: `${Math.max(
                             item.count === 0 ? 3 : 12,
                             (item.count / maxMonthlyApplications) * 145
                           )}px`,
-                          background: '#526b9b',
+                          background: 'var(--analytics-bar)',
                           borderRadius: '7px 7px 0 0',
                           transition: 'height 0.3s ease'
                         }} />
-                        <span style={{ fontSize: '13px', color: '#64748b' }}>
+                        <span className="analytics-chart-label" style={{ fontSize: '13px', color: 'var(--analytics-muted)' }}>
                           {item.label}
                         </span>
                       </div>
@@ -2043,7 +2198,7 @@ function App() {
                     <StatCard title="Reminders" value={reminders.length} />
                     <StatCard title="Resume Versions" value={resumes.length} />
                   </div>
-                  <p style={{ color: '#64748b', fontSize: '13px' }}>
+                  <p style={{ color: 'var(--analytics-muted)', fontSize: '13px' }}>
                     Analytics are calculated from the data saved in your CareerOS account.
                   </p>
                 </section>
@@ -2280,13 +2435,6 @@ function App() {
       </div>
     </div>
   )
-}
-
-const authInputStyle = {
-  padding: '12px',
-  border: '1px solid #cbd5e1',
-  borderRadius: '8px',
-  fontSize: '15px'
 }
 
 export default App

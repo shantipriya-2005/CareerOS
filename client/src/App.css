@@ -1481,3 +1481,2671 @@ body[data-theme="dark"] .settings-logout-card {
     align-items: flex-start !important;
   }
 }
+
+/* =========================================================
+   CAREEROS — GLOBAL THEME SYSTEM
+   Light: Sage & Vanilla
+   Dark:  Mocha & Rose
+
+   Keep this block at the VERY END of App.css.
+   The existing layout and responsive rules above remain intact.
+========================================================= */
+
+/* LIGHT THEME — SAGE & VANILLA */
+body,
+body[data-theme="light"] {
+  --page-bg: #F3F5EB;
+  --surface: #FFFFFF;
+  --surface-soft: #E9EEDF;
+  --surface-hover: #E2E8D8;
+  --sidebar-bg: #34483B;
+  --sidebar-hover: #4B6251;
+
+  --primary: #A3B18A;
+  --primary-strong: #71816D;
+  --secondary: #71816D;
+  --accent: #D5A6A1;
+  --highlight: #E8D7B5;
+
+  --text-main: #34483B;
+  --text-body: #4F6253;
+  --text-muted: #71816D;
+  --text-on-primary: #FFFFFF;
+
+  --border: #DDE4D4;
+  --border-strong: #C8D3BF;
+  --input-bg: #FAFBF6;
+  --shadow: 0 4px 18px rgba(52, 72, 59, 0.07);
+
+  --success-bg: #E4F0E4;
+  --success-text: #3E704C;
+  --warning-bg: #F5EBD7;
+  --warning-text: #8A682F;
+  --danger-bg: #F8E6E3;
+  --danger-text: #A84F4B;
+  --info-bg: #E8EEE3;
+  --info-text: #526B53;
+
+  color-scheme: light;
+}
+
+/* DARK THEME — MOCHA & ROSE */
+body[data-theme="dark"] {
+  --page-bg: #211B19;
+  --surface: #49362F;
+  --surface-soft: #382B27;
+  --surface-hover: #5A4339;
+  --sidebar-bg: #191412;
+  --sidebar-hover: #382923;
+
+  --primary: #D991A8;
+  --primary-strong: #C87994;
+  --secondary: #D9BBA9;
+  --accent: #EBD7B8;
+  --highlight: #A98272;
+
+  --text-main: #F5EDE5;
+  --text-body: #E2D2C7;
+  --text-muted: #C7B5AA;
+  --text-on-primary: #211B19;
+
+  --border: #665047;
+  --border-strong: #806354;
+  --input-bg: #382B27;
+  --shadow: 0 5px 22px rgba(0, 0, 0, 0.22);
+
+  --success-bg: #304238;
+  --success-text: #B9D8BD;
+  --warning-bg: #51412D;
+  --warning-text: #F0D39B;
+  --danger-bg: #513331;
+  --danger-text: #F0B7B0;
+  --info-bg: #3C3A32;
+  --info-text: #EBD7B8;
+
+  color-scheme: dark;
+}
+
+/* GLOBAL PAGE AND TYPOGRAPHY */
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--page-bg) !important;
+  color: var(--text-body);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.dashboard {
+  background: var(--page-bg) !important;
+  color: var(--text-body);
+}
+
+.main-content {
+  background: var(--page-bg);
+  color: var(--text-body);
+}
+
+.main-content header h1,
+.section-heading h2,
+.applications-section h2,
+.applications-header h2,
+.form-card h2,
+.calendar-month h2,
+.event-detail-main h3,
+.event-actions strong,
+.upcoming-item h3,
+.upcoming-date,
+.placeholder-card h2,
+.resume-card h3,
+.settings-page > .section-heading h2,
+.settings-card-heading h3,
+.settings-logout-card h3 {
+  color: var(--text-main) !important;
+}
+
+.main-content header p,
+.section-heading p,
+.applications-header p,
+.upcoming-item p,
+.upcoming-date span,
+.calendar-month p,
+.calendar-legend,
+.calendar-weekdays > div,
+.calendar-event-markers small,
+.selected-date-header p,
+.event-detail-main p,
+.placeholder-card p,
+.placeholder-card span,
+.resume-card p,
+.loading-message {
+  color: var(--text-muted) !important;
+}
+
+/* SIDEBAR */
+.sidebar {
+  background: var(--sidebar-bg) !important;
+  color: var(--text-on-primary);
+  border-color: var(--border);
+}
+
+.sidebar h2 {
+  color: var(--text-on-primary) !important;
+}
+
+.sidebar nav button {
+  color: var(--text-body) !important;
+}
+
+body[data-theme="light"] .sidebar nav button,
+body:not([data-theme="dark"]) .sidebar nav button {
+  color: #E8EEE3 !important;
+}
+
+body[data-theme="dark"] .sidebar nav button {
+  color: #E2D2C7 !important;
+}
+
+.sidebar nav button:hover,
+.sidebar nav button.active {
+  background: var(--sidebar-hover) !important;
+  color: #FFFFFF !important;
+}
+
+/* CARDS AND CONTENT SURFACES */
+.stat-card,
+.applications-section,
+.form-card,
+.placeholder-card,
+.calendar-card,
+.resume-card,
+.calendar-detail-item,
+.upcoming-item,
+.settings-card {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--text-body);
+  box-shadow: var(--shadow);
+}
+
+.stat-card h3,
+.applications-section th,
+.applications-section td,
+.form-card label,
+.settings-field label {
+  color: var(--text-body) !important;
+}
+
+.stat-card p {
+  color: var(--text-main) !important;
+}
+
+.resume-card .resume-notes {
+  border-color: var(--border) !important;
+}
+
+/* TABLES */
+.applications-section table th,
+.applications-section table td {
+  border-color: var(--border) !important;
+}
+
+.applications-section tbody tr:hover {
+  background: var(--surface-soft) !important;
+}
+
+/* BUTTONS */
+.add-button,
+.calendar-controls .today-button,
+.resume-download {
+  background: var(--primary-strong) !important;
+  border-color: var(--primary-strong) !important;
+  color: #FFFFFF !important;
+}
+
+.add-button:hover,
+.resume-download:hover {
+  background: var(--sidebar-hover) !important;
+}
+
+.cancel-button,
+.calendar-controls button,
+.reminder-filter {
+  background: var(--surface) !important;
+  border: 1px solid var(--border-strong) !important;
+  color: var(--text-main) !important;
+}
+
+.cancel-button:hover,
+.calendar-controls button:hover {
+  background: var(--surface-hover) !important;
+}
+
+.edit-button {
+  background: var(--info-bg) !important;
+  border-color: var(--border-strong) !important;
+  color: var(--info-text) !important;
+}
+
+.delete-button {
+  background: var(--danger-bg) !important;
+  border-color: var(--border) !important;
+  color: var(--danger-text) !important;
+}
+
+.edit-button:hover,
+.delete-button:hover {
+  filter: brightness(0.96);
+}
+
+/* INPUTS, SELECTS AND TEXTAREAS */
+.form-card input,
+.form-card select,
+.form-card textarea,
+.filter-container input,
+.filter-container select,
+.reminder-filter,
+.settings-field input,
+.settings-preference select,
+input,
+select,
+textarea {
+  background-color: var(--input-bg);
+  color: var(--text-main);
+  border-color: var(--border-strong);
+}
+
+.form-card input,
+.form-card select,
+.form-card textarea,
+.filter-container input,
+.filter-container select,
+.settings-field input,
+.settings-preference select {
+  background: var(--input-bg) !important;
+  color: var(--text-main) !important;
+  border-color: var(--border-strong) !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-muted);
+  opacity: 0.8;
+}
+
+.form-card input:focus,
+.form-card select:focus,
+.form-card textarea:focus,
+.filter-container input:focus,
+.filter-container select:focus,
+.settings-field input:focus,
+.settings-preference select:focus {
+  border-color: var(--primary-strong) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 24%, transparent);
+  outline: none;
+}
+
+/* STATUS LABELS */
+.status-badge.applied,
+.status-badge.scheduled,
+.calendar-event.interview,
+.interview-label,
+.resume-icon,
+.resume-card .resume-version {
+  background: var(--info-bg) !important;
+  color: var(--info-text) !important;
+}
+
+.status-badge.interview,
+.notice-message {
+  background: var(--warning-bg) !important;
+  color: var(--warning-text) !important;
+  border-color: var(--border) !important;
+}
+
+.status-badge.offer,
+.status-badge.completed,
+.calendar-event.reminder,
+.reminder-label,
+.settings-success {
+  background: var(--success-bg) !important;
+  color: var(--success-text) !important;
+  border-color: var(--border) !important;
+}
+
+.status-badge.rejected,
+.status-badge.cancelled,
+.error-message,
+.settings-error {
+  background: var(--danger-bg) !important;
+  color: var(--danger-text) !important;
+  border-color: var(--border) !important;
+}
+
+.settings-success,
+.settings-error {
+  border: 1px solid var(--border) !important;
+}
+
+/* INTERVIEWS */
+.interviews-page a {
+  color: var(--primary-strong) !important;
+}
+
+/* CALENDAR */
+.calendar-day {
+  background: var(--surface) !important;
+  color: var(--text-body);
+  border-right-color: var(--border) !important;
+  border-bottom-color: var(--border) !important;
+}
+
+.calendar-day:hover,
+.calendar-day.selected-day {
+  background: var(--surface-soft) !important;
+}
+
+.calendar-day.blank-day {
+  background: var(--surface-soft) !important;
+}
+
+.day-number {
+  color: var(--text-main) !important;
+}
+
+.calendar-day.today .day-number {
+  background: var(--primary-strong) !important;
+  color: #FFFFFF !important;
+}
+
+.calendar-day.selected-day {
+  box-shadow: inset 0 0 0 2px var(--primary) !important;
+}
+
+.interview-dot {
+  background: var(--primary) !important;
+}
+
+.reminder-dot {
+  background: var(--success-text) !important;
+}
+
+.today-dot {
+  background: var(--primary-strong) !important;
+}
+
+.calendar-detail-item {
+  background: var(--surface-soft) !important;
+}
+
+/* RESUME MANAGEMENT */
+.resume-icon,
+.resume-card .resume-version {
+  background: var(--info-bg) !important;
+  color: var(--info-text) !important;
+}
+
+/* SETTINGS — replace the old blue/purple styling */
+.settings-page > .section-heading {
+  background: linear-gradient(
+    120deg,
+    var(--surface-soft),
+    var(--surface)
+  ) !important;
+  border: 1px solid var(--border) !important;
+}
+
+.settings-page > .section-heading h2,
+.settings-card-heading h3,
+.settings-logout-card h3,
+.settings-preference strong,
+.settings-account-row strong {
+  color: var(--text-main) !important;
+}
+
+.settings-page > .section-heading p,
+.settings-card-heading p,
+.settings-logout-card p,
+.settings-preference p,
+.settings-account-row span {
+  color: var(--text-muted) !important;
+}
+
+.settings-card {
+  background: var(--surface) !important;
+  border-color: var(--border) !important;
+}
+
+.settings-icon {
+  background: var(--surface-soft) !important;
+  color: var(--primary-strong) !important;
+  box-shadow: none !important;
+}
+
+.settings-field label {
+  color: var(--text-body) !important;
+}
+
+.settings-field input,
+.settings-preference select {
+  background: var(--input-bg) !important;
+  border-color: var(--border-strong) !important;
+  color: var(--text-main) !important;
+}
+
+.settings-field input:hover {
+  background: var(--surface) !important;
+  border-color: var(--primary) !important;
+}
+
+.settings-field input:focus {
+  background: var(--input-bg) !important;
+  border-color: var(--primary) !important;
+}
+
+.settings-form button {
+  background: var(--primary-strong) !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+}
+
+.settings-form button:hover {
+  background: var(--sidebar-hover) !important;
+}
+
+.settings-preference,
+.settings-account-row {
+  border-color: var(--border) !important;
+}
+
+.settings-toggle {
+  background: var(--surface-soft) !important;
+  color: var(--text-main) !important;
+}
+
+.settings-toggle input {
+  accent-color: var(--primary-strong);
+}
+
+.settings-note {
+  background: var(--surface-soft) !important;
+  border-color: var(--border) !important;
+  color: var(--text-muted) !important;
+}
+
+.settings-logout-card {
+  background: var(--surface-soft) !important;
+  border-color: var(--border) !important;
+}
+
+.settings-logout-button {
+  background: var(--danger-bg) !important;
+  border-color: var(--border-strong) !important;
+  color: var(--danger-text) !important;
+}
+
+.settings-logout-button:hover {
+  background: var(--surface-hover) !important;
+}
+
+/* ERROR AND EMPTY STATES */
+.empty-message {
+  color: var(--text-muted) !important;
+}
+
+.error-message button {
+  color: var(--danger-text) !important;
+}
+
+/* Keep native controls readable in both themes */
+button,
+input,
+select,
+textarea {
+  accent-color: var(--primary-strong);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stat-card,
+  .applications-section,
+  .form-card,
+  .placeholder-card,
+  .calendar-card,
+  .resume-card,
+  .settings-card,
+  .sidebar,
+  .main-content {
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease,
+      border-color 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+}
+
+/* =========================================================
+   CAREEROS — ANALYTICS CONTRAST FINISHING PASS
+   Appended after all existing rules so theme colours win.
+   Keeps existing page layout and chart dimensions unchanged.
+========================================================= */
+
+/* Analytics surface tokens */
+body[data-theme="light"] {
+  --analytics-surface: #FFFFFF;
+  --analytics-surface-soft: #F7F8F2;
+  --analytics-ink: #34483B;
+  --analytics-muted: #647568;
+  --analytics-line: #DCE4D5;
+  --analytics-track: #E4EADF;
+  --analytics-bar: #71816D;
+  --analytics-bar-strong: #526B53;
+  --analytics-bar-soft: #A3B18A;
+  --analytics-bar-label: #34483B;
+}
+
+body[data-theme="dark"] {
+  --analytics-surface: #49362F;
+  --analytics-surface-soft: #594239;
+  --analytics-ink: #F5EDE5;
+  --analytics-muted: #D9BBA9;
+  --analytics-line: #765C50;
+  --analytics-track: #72594F;
+  --analytics-bar: #E6A5BA;
+  --analytics-bar-strong: #F0C1CF;
+  --analytics-bar-soft: #D991A8;
+  --analytics-bar-label: #F8E9EE;
+}
+
+/* Analytics panels and summary cards — supports common project class names. */
+.analytics-page,
+.analytics-section,
+.analytics-container,
+.analytics-card,
+.analytics-panel,
+.chart-card,
+.chart-container,
+.status-breakdown,
+.status-breakdown-card,
+.application-status-card,
+.interview-statistics-card {
+  color: var(--analytics-ink);
+}
+
+.analytics-card,
+.analytics-panel,
+.chart-card,
+.chart-container,
+.status-breakdown,
+.status-breakdown-card,
+.application-status-card,
+.interview-statistics-card {
+  background-color: var(--analytics-surface) !important;
+  border-color: var(--analytics-line) !important;
+}
+
+.analytics-page h1,
+.analytics-page h2,
+.analytics-page h3,
+.analytics-page h4,
+.analytics-section h1,
+.analytics-section h2,
+.analytics-section h3,
+.analytics-section h4,
+.analytics-container h1,
+.analytics-container h2,
+.analytics-container h3,
+.analytics-container h4,
+.analytics-card h1,
+.analytics-card h2,
+.analytics-card h3,
+.analytics-panel h1,
+.analytics-panel h2,
+.analytics-panel h3,
+.chart-card h2,
+.chart-card h3,
+.chart-container h2,
+.chart-container h3,
+.status-breakdown h2,
+.status-breakdown h3 {
+  color: var(--analytics-ink) !important;
+}
+
+.analytics-page p,
+.analytics-section p,
+.analytics-container p,
+.analytics-card p,
+.analytics-panel p,
+.chart-card p,
+.chart-container p,
+.analytics-page small,
+.analytics-section small,
+.analytics-card small,
+.chart-card small {
+  color: var(--analytics-muted) !important;
+}
+
+/* Status tiles and progress tracks */
+.status-card,
+.status-item,
+.status-box,
+.status-breakdown-item,
+.application-status-item,
+.analytics-status-card {
+  background-color: var(--analytics-surface-soft) !important;
+  border-color: var(--analytics-line) !important;
+  color: var(--analytics-ink) !important;
+}
+
+.status-card h3,
+.status-card h4,
+.status-item h3,
+.status-item h4,
+.status-box h3,
+.status-box h4,
+.status-breakdown-item strong,
+.application-status-item strong,
+.analytics-status-card strong {
+  color: var(--analytics-ink) !important;
+}
+
+.progress-track,
+.progress-bg,
+.progress-bar-bg,
+.status-progress-track,
+.status-card .track {
+  background-color: var(--analytics-track) !important;
+}
+
+.progress-fill,
+.progress-bar,
+.status-progress-fill,
+.status-card .fill {
+  background-color: var(--analytics-bar) !important;
+}
+
+/* CSS-based bar charts */
+.chart-bar,
+.bar-chart-bar,
+.month-bar,
+.application-bar,
+.analytics-bar,
+.bar-fill {
+  background-color: var(--analytics-bar) !important;
+  border-color: var(--analytics-bar-strong) !important;
+}
+
+.chart-bar:nth-child(3n),
+.bar-chart-bar:nth-child(3n),
+.month-bar:nth-child(3n),
+.application-bar:nth-child(3n),
+.analytics-bar:nth-child(3n) {
+  background-color: var(--analytics-bar-soft) !important;
+}
+
+.chart-label,
+.bar-label,
+.chart-axis-label,
+.axis-label,
+.month-label,
+.bar-value,
+.chart-value {
+  color: var(--analytics-bar-label) !important;
+}
+
+/* SVG charts: recolour plotted bars and chart text without changing geometry. */
+.analytics-page svg rect,
+.analytics-section svg rect,
+.analytics-container svg rect,
+.analytics-card svg rect,
+.analytics-panel svg rect,
+.chart-card svg rect,
+.chart-container svg rect {
+  fill: var(--analytics-bar) !important;
+}
+
+.analytics-page svg text,
+.analytics-section svg text,
+.analytics-container svg text,
+.analytics-card svg text,
+.analytics-panel svg text,
+.chart-card svg text,
+.chart-container svg text {
+  fill: var(--analytics-muted) !important;
+}
+
+.analytics-page svg line,
+.analytics-section svg line,
+.analytics-container svg line,
+.analytics-card svg line,
+.analytics-panel svg line,
+.chart-card svg line,
+.chart-container svg line {
+  stroke: var(--analytics-line) !important;
+}
+
+/* Recharts support, if used by the Analytics component. */
+.analytics-page .recharts-cartesian-axis-tick-value,
+.analytics-page .recharts-label,
+.analytics-page .recharts-text,
+.chart-card .recharts-cartesian-axis-tick-value,
+.chart-card .recharts-label,
+.chart-card .recharts-text {
+  fill: var(--analytics-muted) !important;
+}
+
+.analytics-page .recharts-cartesian-grid line,
+.chart-card .recharts-cartesian-grid line {
+  stroke: var(--analytics-line) !important;
+}
+
+/* Keep chart hover/focus readable. */
+.analytics-page button:focus-visible,
+.analytics-section button:focus-visible,
+.chart-card button:focus-visible {
+  outline: 2px solid var(--analytics-bar-strong);
+  outline-offset: 2px;
+}
+/* Sage & Vanilla — Light mode */
+body,
+body[data-theme="light"] {
+  --analytics-panel: #F7F8F2;
+  --analytics-panel-border: #DCE4D5;
+  --analytics-text: #34483B;
+  --analytics-muted: #647568;
+  --analytics-track: #E4EADF;
+  --analytics-bar: #71816D;
+  --analytics-bar-secondary: #A3B18A;
+}
+
+/* Mocha & Rose — Dark mode */
+body[data-theme="dark"] {
+  --analytics-panel: #594239;
+  --analytics-panel-border: #765C50;
+  --analytics-text: #F5EDE5;
+  --analytics-muted: #E0CFC2;
+  --analytics-track: #72594F;
+  --analytics-bar: #E6A5BA;
+  --analytics-bar-secondary: #F0C1CF;
+}
+
+/* Analytics section surfaces and typography */
+.analytics-page .applications-section {
+  color: var(--analytics-text);
+}
+
+.analytics-page .applications-section > p {
+  color: var(--analytics-muted) !important;
+}
+
+.analytics-page .applications-section h2,
+.analytics-page .applications-section h3,
+.analytics-page .applications-section strong {
+  color: var(--analytics-text);
+}
+
+/* Tables in Analytics */
+.analytics-page table {
+  color: var(--analytics-text);
+}
+
+/* Keep graph bars visible on both backgrounds */
+.analytics-page .analytics-chart-bar {
+  background: var(--analytics-bar) !important;
+}
+
+.analytics-page .analytics-chart-count,
+.analytics-page .analytics-chart-label {
+  color: var(--analytics-text) !important;
+}
+.sidebar h2 {
+  color: #F5EDE5 !important;
+}
+
+
+/* =========================================================
+   CAREEROS AUTHENTICATION — OCEAN BREEZE
+   Independent of the dashboard's Sage & Vanilla / Mocha & Rose themes.
+   ========================================================= */
+
+.auth-screen {
+  --auth-deep: #07364f;
+  --auth-ocean: #075b78;
+  --auth-teal: #079eaa;
+  --auth-aqua: #65d5d6;
+  --auth-ink: #12384c;
+  --auth-muted: #668492;
+  --auth-line: rgba(36, 118, 145, 0.18);
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  color: var(--auth-ink);
+  background:
+    radial-gradient(circle at 16% 18%, rgba(125, 230, 226, 0.42), transparent 28%),
+    radial-gradient(circle at 78% 82%, rgba(88, 194, 211, 0.25), transparent 30%),
+    linear-gradient(128deg, #e7f8f8 0%, #d5eff3 42%, #eaf7f7 100%);
+  isolation: isolate;
+}
+
+.auth-screen,
+.auth-screen * {
+  box-sizing: border-box;
+}
+
+.auth-layout {
+  min-height: 100vh;
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(430px, 0.92fr);
+}
+
+.auth-visual {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 56% 73%, rgba(164, 242, 235, 0.34), transparent 33%),
+    radial-gradient(ellipse at 84% 22%, rgba(79, 190, 210, 0.42), transparent 34%),
+    linear-gradient(155deg, #063b56 0%, #08718d 48%, #0d98a4 100%);
+}
+
+.auth-visual::before,
+.auth-visual::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+  z-index: 0;
+}
+
+.auth-visual::before {
+  width: 620px;
+  height: 620px;
+  top: -360px;
+  right: -170px;
+  border: 1px solid rgba(220, 255, 250, 0.2);
+  box-shadow:
+    0 0 0 38px rgba(220, 255, 250, 0.035),
+    0 0 0 86px rgba(220, 255, 250, 0.025);
+}
+
+.auth-visual::after {
+  width: 430px;
+  height: 430px;
+  bottom: -330px;
+  left: -130px;
+  border: 1px solid rgba(220, 255, 250, 0.18);
+  box-shadow: 0 0 0 44px rgba(220, 255, 250, 0.035);
+}
+
+.auth-visual-glow {
+  position: absolute;
+  z-index: 0;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.auth-glow-one {
+  top: 18%;
+  left: 28%;
+  background: rgba(126, 240, 224, 0.34);
+  animation: auth-glow-drift 13s ease-in-out infinite alternate;
+}
+
+.auth-glow-two {
+  right: -12%;
+  bottom: 10%;
+  background: rgba(28, 167, 196, 0.38);
+  animation: auth-glow-drift 17s ease-in-out infinite alternate-reverse;
+}
+
+.auth-sun {
+  position: absolute;
+  z-index: 0;
+  width: clamp(100px, 14vw, 190px);
+  height: clamp(100px, 14vw, 190px);
+  top: 32%;
+  left: 54%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(240, 255, 246, 0.96) 0%, rgba(191, 248, 237, 0.56) 35%, rgba(123, 220, 221, 0.12) 68%, transparent 72%);
+  filter: blur(2px);
+  opacity: 0.78;
+  animation: auth-sun-breathe 8s ease-in-out infinite;
+}
+
+.auth-ocean-art {
+  position: absolute;
+  z-index: 1;
+  width: 112%;
+  height: 74%;
+  left: -6%;
+  bottom: -1px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.auth-wave {
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.auth-wave-back {
+  animation: auth-wave-drift 19s ease-in-out infinite alternate;
+}
+
+.auth-wave-middle {
+  animation: auth-wave-drift-reverse 15s ease-in-out infinite alternate;
+}
+
+.auth-wave-front {
+  animation: auth-wave-drift 23s ease-in-out infinite alternate-reverse;
+}
+
+.auth-wave-line {
+  animation: auth-wave-line 12s ease-in-out infinite alternate;
+}
+
+.auth-wave-line-two {
+  animation-delay: -4s;
+  animation-duration: 17s;
+}
+
+.auth-visual-content {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(34px, 5vw, 76px);
+}
+
+.auth-brand,
+.auth-mobile-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #f5ffff;
+  font-size: 20px;
+  font-weight: 750;
+  letter-spacing: -0.5px;
+}
+
+.auth-brand-mark {
+  width: 38px;
+  height: 38px;
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #e9ffff, #91e3e0);
+  color: #07526e;
+  font-size: 20px;
+  font-weight: 850;
+  box-shadow: 0 8px 24px rgba(0, 37, 55, 0.15);
+}
+
+.auth-hero-copy {
+  width: min(590px, 100%);
+  margin-top: clamp(80px, 15vh, 170px);
+  animation: auth-copy-in 800ms cubic-bezier(.2, .75, .25, 1) both;
+}
+
+.auth-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+  color: rgba(225, 255, 251, 0.78);
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 2.5px;
+}
+
+.auth-eyebrow::before {
+  content: "";
+  width: 25px;
+  height: 1px;
+  background: #9bf0e9;
+}
+
+.auth-hero-copy h1 {
+  max-width: 600px;
+  margin: 0;
+  color: #f5ffff;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(43px, 5.2vw, 76px);
+  font-weight: 500;
+  letter-spacing: -2.6px;
+  line-height: 1.07;
+  text-wrap: balance;
+  text-shadow: 0 6px 28px rgba(0, 34, 49, 0.16);
+}
+
+.auth-hero-copy h1 span {
+  display: block;
+  color: #a8f0e8;
+  font-style: italic;
+}
+
+.auth-hero-copy p {
+  margin: 25px 0 0;
+  max-width: 360px;
+  color: rgba(238, 255, 253, 0.86);
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.auth-hero-rule {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 30px;
+}
+
+.auth-hero-rule span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #c5fff4;
+  opacity: 0.82;
+}
+
+.auth-hero-rule span:first-child {
+  width: 38px;
+  height: 2px;
+  border-radius: 0;
+  opacity: 1;
+}
+
+.auth-visual-footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 34px;
+  color: rgba(229, 255, 252, 0.7);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.7px;
+}
+
+.auth-visual-footer i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #a2eee7;
+}
+
+.auth-form-side {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(28px, 4vw, 64px);
+  background:
+    radial-gradient(ellipse at 95% 5%, rgba(255, 255, 255, 0.8), transparent 35%),
+    linear-gradient(145deg, rgba(225, 246, 248, 0.96), rgba(211, 237, 241, 0.86));
+}
+
+.auth-form-side::before,
+.auth-form-side::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+  border: 1px solid rgba(21, 142, 164, 0.12);
+}
+
+.auth-form-side::before {
+  width: 420px;
+  height: 420px;
+  right: -250px;
+  top: -190px;
+  box-shadow:
+    0 0 0 35px rgba(21, 142, 164, 0.025),
+    0 0 0 75px rgba(21, 142, 164, 0.02);
+}
+
+.auth-form-side::after {
+  width: 260px;
+  height: 260px;
+  left: -190px;
+  bottom: -130px;
+}
+
+.auth-form-wrap {
+  width: min(100%, 470px);
+  position: relative;
+  z-index: 1;
+  animation: auth-card-in 750ms cubic-bezier(.2, .75, .25, 1) 100ms both;
+}
+
+.auth-mobile-brand {
+  display: none;
+}
+
+.auth-card {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(28px, 3.2vw, 44px);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.62);
+  box-shadow:
+    0 28px 80px rgba(13, 84, 106, 0.13),
+    0 6px 22px rgba(21, 112, 139, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+}
+
+.auth-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95), transparent);
+}
+
+.auth-card-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 17px;
+}
+
+.auth-card-kicker {
+  color: #168a9a;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.auth-card-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #39b9b9;
+  box-shadow: 0 0 0 5px rgba(57, 185, 185, 0.12);
+}
+
+.auth-card-heading {
+  margin-bottom: 26px;
+}
+
+.auth-card-heading h2 {
+  margin: 0 0 8px;
+  color: #12384c;
+  font-size: clamp(27px, 2.6vw, 34px);
+  font-weight: 750;
+  letter-spacing: -1.2px;
+  line-height: 1.15;
+}
+
+.auth-card-heading p {
+  margin: 0;
+  color: #6a8793;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  margin-bottom: 25px;
+  padding: 5px;
+  border: 1px solid rgba(40, 137, 158, 0.12);
+  border-radius: 13px;
+  background: rgba(209, 236, 240, 0.58);
+}
+
+.auth-tab {
+  min-height: 42px;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: #5c7d8a;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  transition:
+    background 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.auth-tab:hover {
+  color: #075b78;
+}
+
+.auth-tab.active {
+  border-color: rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.88);
+  color: #075b78;
+  box-shadow: 0 3px 12px rgba(18, 88, 108, 0.09);
+}
+
+.auth-tab:focus-visible,
+.auth-submit:focus-visible {
+  outline: 3px solid rgba(7, 158, 170, 0.28);
+  outline-offset: 3px;
+}
+
+.auth-feedback {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0 0 16px;
+  padding: 12px 13px;
+  border-radius: 11px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.auth-feedback-error {
+  border: 1px solid rgba(190, 78, 68, 0.14);
+  background: rgba(255, 239, 237, 0.88);
+  color: #a43f37;
+}
+
+.auth-feedback-success {
+  border: 1px solid rgba(48, 140, 91, 0.14);
+  background: rgba(234, 249, 239, 0.9);
+  color: #2f744b;
+}
+
+.auth-feedback-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: currentColor;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  margin: 0;
+}
+
+.auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.auth-field label {
+  color: #315b6c;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0.15px;
+}
+
+.auth-field input {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid rgba(58, 133, 151, 0.23);
+  border-radius: 11px;
+  outline: none;
+  background: rgba(255, 255, 255, 0.78);
+  color: #12384c;
+  font-family: inherit;
+  font-size: 14px;
+  box-shadow: inset 0 1px 2px rgba(18, 76, 94, 0.025);
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    background 180ms ease;
+}
+
+.auth-field input::placeholder {
+  color: #91aab3;
+  opacity: 1;
+}
+
+.auth-field input:hover {
+  border-color: rgba(28, 147, 165, 0.42);
+}
+
+.auth-field input:focus {
+  border-color: #17a5ae;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(23, 165, 174, 0.13);
+}
+
+.auth-submit {
+  min-height: 50px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 7px;
+  padding: 13px 18px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(105deg, #078c9e 0%, #10aeb1 52%, #39c6bd 100%);
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 750;
+  letter-spacing: 0.1px;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(9, 150, 164, 0.22);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    filter 180ms ease;
+}
+
+.auth-submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: saturate(1.08);
+  box-shadow: 0 14px 28px rgba(9, 150, 164, 0.28);
+}
+
+.auth-submit:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.auth-submit:disabled {
+  opacity: 0.65;
+  cursor: wait;
+  box-shadow: none;
+}
+
+.auth-submit-arrow {
+  display: inline-block;
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1;
+  transition: transform 180ms ease;
+}
+
+.auth-submit:hover:not(:disabled) .auth-submit-arrow {
+  transform: translateX(4px);
+}
+
+.auth-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 24px;
+  color: #78939d;
+  font-size: 11px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.auth-lock-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+  border: 1px solid rgba(72, 139, 153, 0.32);
+  border-radius: 50%;
+  color: #168c9d;
+  font-size: 12px;
+}
+
+.auth-side-note {
+  margin: 20px 0 0;
+  color: #71909b;
+  font-size: 11px;
+  letter-spacing: 0.25px;
+  text-align: center;
+}
+
+@keyframes auth-card-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes auth-copy-in {
+  from {
+    opacity: 0;
+    transform: translate3d(-14px, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes auth-wave-drift {
+  from { transform: translate3d(-1.4%, 0, 0) scaleY(1); }
+  to { transform: translate3d(1.4%, 1.2%, 0) scaleY(1.035); }
+}
+
+@keyframes auth-wave-drift-reverse {
+  from { transform: translate3d(1.4%, 0.5%, 0) scaleY(1.02); }
+  to { transform: translate3d(-1.4%, -0.8%, 0) scaleY(0.98); }
+}
+
+@keyframes auth-wave-line {
+  from { opacity: 0.55; transform: translateX(-1%); }
+  to { opacity: 0.95; transform: translateX(1%); }
+}
+
+@keyframes auth-glow-drift {
+  from { transform: translate3d(-18px, -12px, 0) scale(0.94); }
+  to { transform: translate3d(24px, 18px, 0) scale(1.08); }
+}
+
+@keyframes auth-sun-breathe {
+  0%, 100% { opacity: 0.68; transform: translate(-50%, -50%) scale(0.96); }
+  50% { opacity: 0.92; transform: translate(-50%, -50%) scale(1.04); }
+}
+
+@media (max-width: 1050px) {
+  .auth-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(390px, 0.9fr);
+  }
+
+  .auth-visual-content {
+    padding: 38px;
+  }
+
+  .auth-hero-copy h1 {
+    font-size: clamp(40px, 5vw, 60px);
+  }
+
+  .auth-form-side {
+    padding: 30px;
+  }
+}
+
+@media (max-width: 820px) {
+  .auth-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-visual {
+    min-height: 390px;
+  }
+
+  .auth-visual-content {
+    min-height: 390px;
+    padding: 28px 32px 30px;
+  }
+
+  .auth-hero-copy {
+    margin-top: 48px;
+  }
+
+  .auth-hero-copy h1 {
+    max-width: 620px;
+    font-size: clamp(38px, 7.5vw, 58px);
+  }
+
+  .auth-hero-copy p {
+    margin-top: 14px;
+    font-size: 14px;
+  }
+
+  .auth-eyebrow {
+    margin-bottom: 14px;
+  }
+
+  .auth-visual-footer {
+    display: none;
+  }
+
+  .auth-ocean-art {
+    width: 120%;
+    height: 75%;
+    left: -10%;
+  }
+
+  .auth-form-side {
+    min-height: auto;
+    padding: 42px 24px 48px;
+  }
+
+  .auth-form-wrap {
+    max-width: 490px;
+  }
+
+  .auth-mobile-brand {
+    display: inline-flex;
+    margin: 0 0 18px 5px;
+    color: #075b78;
+    font-size: 17px;
+  }
+
+  .auth-mobile-brand .auth-brand-mark {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 520px) {
+  .auth-visual {
+    min-height: 340px;
+  }
+
+  .auth-visual-content {
+    min-height: 340px;
+    padding: 24px 22px 26px;
+  }
+
+  .auth-brand {
+    font-size: 17px;
+  }
+
+  .auth-brand .auth-brand-mark {
+    width: 33px;
+    height: 33px;
+    border-radius: 10px;
+    font-size: 17px;
+  }
+
+  .auth-hero-copy {
+    margin-top: 43px;
+  }
+
+  .auth-hero-copy h1 {
+    font-size: clamp(36px, 10vw, 48px);
+    letter-spacing: -1.6px;
+  }
+
+  .auth-hero-copy p {
+    max-width: 270px;
+    font-size: 13px;
+  }
+
+  .auth-eyebrow {
+    font-size: 8px;
+    letter-spacing: 1.7px;
+  }
+
+  .auth-form-side {
+    padding: 30px 16px 38px;
+  }
+
+  .auth-card {
+    padding: 25px 21px;
+    border-radius: 21px;
+  }
+
+  .auth-card-heading {
+    margin-bottom: 21px;
+  }
+
+  .auth-card-heading h2 {
+    font-size: 27px;
+  }
+
+  .auth-form {
+    gap: 15px;
+  }
+
+  .auth-card-footer {
+    margin-top: 20px;
+    font-size: 10px;
+  }
+
+  .auth-side-note {
+    margin-top: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-screen *,
+  .auth-screen *::before,
+  .auth-screen *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================================
+   CAREEROS — DASHBOARD MOTION & ATMOSPHERE
+   Theme-aware animation pass for Sage & Vanilla / Mocha & Rose.
+   Keeps the existing dashboard layout and components intact.
+========================================================= */
+
+.dashboard {
+  position: relative;
+  isolation: isolate;
+  background: var(--page-bg) !important;
+}
+
+.main-content {
+  position: relative;
+  isolation: isolate;
+  background: transparent !important;
+}
+
+.main-content::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 28px;
+  background-size: 150% 150%;
+  transform-origin: center;
+  animation: careerosAmbientDrift 25s ease-in-out infinite alternate;
+}
+
+.main-content > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Light mode: a gentle botanical glow with a hint of warm blush. */
+body[data-theme="light"] .main-content::before,
+body:not([data-theme="dark"]) .main-content::before {
+  background-image:
+    radial-gradient(ellipse at 12% 8%, rgba(163, 177, 138, 0.19), transparent 32%),
+    radial-gradient(ellipse at 88% 28%, rgba(213, 166, 161, 0.12), transparent 30%),
+    radial-gradient(ellipse at 62% 92%, rgba(213, 190, 145, 0.10), transparent 34%);
+}
+
+/* Dark mode: restrained rose light over the mocha surface. */
+body[data-theme="dark"] .main-content::before {
+  background-image:
+    radial-gradient(ellipse at 12% 8%, rgba(201, 121, 148, 0.13), transparent 34%),
+    radial-gradient(ellipse at 88% 30%, rgba(217, 187, 169, 0.10), transparent 31%),
+    radial-gradient(ellipse at 60% 94%, rgba(169, 130, 114, 0.11), transparent 36%);
+}
+
+@keyframes careerosAmbientDrift {
+  0% {
+    transform: translate3d(-0.5%, -0.3%, 0) scale(1);
+    background-position: 0% 15%;
+  }
+  100% {
+    transform: translate3d(0.5%, 0.4%, 0) scale(1.025);
+    background-position: 100% 85%;
+  }
+}
+
+/* Page changes: quick, quiet entrance. */
+.dashboard-page-transition {
+  animation: careerosPageEnter 420ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  transform-origin: top center;
+}
+
+@keyframes careerosPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* A small dashboard-only motivational line. */
+.dashboard-motto {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 11px 0 0 !important;
+  color: var(--primary-strong) !important;
+  font-size: 13px !important;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  animation: careerosMottoIn 650ms 180ms ease both;
+}
+
+.dashboard-motto span {
+  display: inline-grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  flex: 0 0 21px;
+  border-radius: 50%;
+  color: var(--primary-strong);
+  background: var(--surface-soft);
+  font-size: 11px;
+  animation: careerosMottoSparkle 3.8s ease-in-out infinite;
+}
+
+@keyframes careerosMottoIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes careerosMottoSparkle {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(18deg) scale(1.08); }
+}
+
+/* Stat cards arrive in a gentle stagger; numeric values use tabular figures. */
+.stats-container > .stat-card {
+  animation: careerosCardEnter 560ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.stats-container > .stat-card:nth-child(1) { animation-delay: 40ms; }
+.stats-container > .stat-card:nth-child(2) { animation-delay: 100ms; }
+.stats-container > .stat-card:nth-child(3) { animation-delay: 160ms; }
+.stats-container > .stat-card:nth-child(4) { animation-delay: 220ms; }
+
+@keyframes careerosCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(13px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.stat-card-value {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.035em;
+}
+
+.stat-card small {
+  display: inline-block;
+  margin-top: 9px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+/* Tactile but restrained card interactions. */
+.stat-card,
+.resume-card,
+.settings-card,
+.upcoming-item,
+.calendar-detail-item,
+.form-card,
+.calendar-card,
+.placeholder-card {
+  transition:
+    transform 240ms cubic-bezier(0.2, 0.75, 0.25, 1),
+    box-shadow 240ms ease,
+    border-color 240ms ease,
+    background-color 240ms ease;
+  will-change: transform;
+}
+
+body[data-theme="light"] .stat-card:hover,
+body[data-theme="light"] .resume-card:hover,
+body[data-theme="light"] .settings-card:hover,
+body[data-theme="light"] .upcoming-item:hover,
+body[data-theme="light"] .calendar-detail-item:hover,
+body[data-theme="light"] .form-card:hover,
+body[data-theme="light"] .calendar-card:hover,
+body[data-theme="light"] .placeholder-card:hover,
+body:not([data-theme="dark"]) .stat-card:hover,
+body:not([data-theme="dark"]) .resume-card:hover,
+body:not([data-theme="dark"]) .settings-card:hover,
+body:not([data-theme="dark"]) .upcoming-item:hover,
+body:not([data-theme="dark"]) .calendar-detail-item:hover,
+body:not([data-theme="dark"]) .form-card:hover,
+body:not([data-theme="dark"]) .calendar-card:hover,
+body:not([data-theme="dark"]) .placeholder-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong) !important;
+  box-shadow: 0 13px 30px rgba(75, 94, 68, 0.11);
+}
+
+body[data-theme="dark"] .stat-card:hover,
+body[data-theme="dark"] .resume-card:hover,
+body[data-theme="dark"] .settings-card:hover,
+body[data-theme="dark"] .upcoming-item:hover,
+body[data-theme="dark"] .calendar-detail-item:hover,
+body[data-theme="dark"] .form-card:hover,
+body[data-theme="dark"] .calendar-card:hover,
+body[data-theme="dark"] .placeholder-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--primary) !important;
+  box-shadow: 0 13px 32px rgba(0, 0, 0, 0.24), 0 0 0 1px rgba(217, 145, 168, 0.07);
+}
+
+/* Sidebar selection: animated slim marker and smooth active state. */
+.sidebar nav button {
+  position: relative;
+  overflow: hidden;
+  transition:
+    background-color 220ms ease,
+    color 220ms ease,
+    padding-left 220ms ease,
+    transform 220ms ease;
+}
+
+.sidebar nav button::before {
+  content: "";
+  position: absolute;
+  top: 23%;
+  bottom: 23%;
+  left: 0;
+  width: 3px;
+  border-radius: 0 5px 5px 0;
+  background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: center;
+  transition: transform 220ms cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.sidebar nav button.active::before {
+  transform: scaleY(1);
+}
+
+.sidebar nav button:hover {
+  padding-left: 17px;
+}
+
+.sidebar nav button:active {
+  transform: scale(0.985);
+}
+
+/* Buttons respond with a small lift; disabled buttons remain still. */
+.main-content button:not(:disabled) {
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+.main-content button:not(:disabled):hover {
+  transform: translateY(-1px);
+}
+
+.main-content button:not(:disabled):active {
+  transform: translateY(0) scale(0.985);
+}
+
+.main-content input,
+.main-content select,
+.main-content textarea {
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease;
+}
+
+.main-content input:focus,
+.main-content select:focus,
+.main-content textarea:focus {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 22%, transparent);
+}
+
+/* Tables and upcoming items get a soft arrival and hover response. */
+.applications-section tbody tr {
+  transition: background-color 180ms ease;
+}
+
+.upcoming-list .upcoming-item {
+  animation: careerosCardEnter 440ms ease both;
+}
+
+.upcoming-list .upcoming-item:nth-child(2) { animation-delay: 55ms; }
+.upcoming-list .upcoming-item:nth-child(3) { animation-delay: 110ms; }
+.upcoming-list .upcoming-item:nth-child(4) { animation-delay: 165ms; }
+.upcoming-list .upcoming-item:nth-child(5) { animation-delay: 220ms; }
+
+/* Forms and confirmation surfaces scale in softly when they appear. */
+.form-card,
+.settings-card,
+.settings-success,
+.settings-error {
+  animation: careerosModalIn 360ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+@keyframes careerosModalIn {
+  from { opacity: 0; transform: translateY(9px) scale(0.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Calendar: month changes remount the keyed calendar card for a short reveal. */
+.calendar-card {
+  animation: careerosCalendarIn 360ms ease both;
+}
+
+@keyframes careerosCalendarIn {
+  from { opacity: 0.55; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.calendar-day {
+  transition:
+    background-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.calendar-day:not(.blank-day):hover {
+  transform: translateY(-1px);
+}
+
+.calendar-day.selected-day .day-number {
+  animation: careerosDateSelect 260ms ease both;
+}
+
+@keyframes careerosDateSelect {
+  0% { transform: scale(0.86); }
+  70% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+.calendar-event-markers .calendar-event {
+  animation: careerosEventMarkerIn 280ms ease both;
+}
+
+.calendar-event-markers .calendar-event:nth-child(2) { animation-delay: 55ms; }
+
+@keyframes careerosEventMarkerIn {
+  from { opacity: 0; transform: translateX(-4px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Analytics: bars grow from the baseline and status tracks fill smoothly. */
+.analytics-page .analytics-chart-bar {
+  transform: scaleY(0.04);
+  transform-origin: bottom center;
+  animation: careerosChartBarGrow 850ms cubic-bezier(0.2, 0.75, 0.25, 1) forwards;
+}
+
+.analytics-page .analytics-chart-bar:nth-of-type(1) { animation-delay: 50ms; }
+
+@keyframes careerosChartBarGrow {
+  to { transform: scaleY(1); }
+}
+
+.analytics-status-fill {
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: careerosStatusFill 900ms 120ms cubic-bezier(0.2, 0.75, 0.25, 1) forwards;
+}
+
+@keyframes careerosStatusFill {
+  to { transform: scaleX(1); }
+}
+
+/* Notices enter from the top without jumping the page layout. */
+.notice-message,
+.error-message,
+.settings-success,
+.settings-error {
+  animation: careerosNoticeIn 300ms ease both;
+}
+
+@keyframes careerosNoticeIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Soft motion on the calendar month controls and utility buttons. */
+.calendar-controls button:hover,
+.add-button:hover,
+.resume-download:hover {
+  box-shadow: 0 7px 18px rgba(80, 105, 81, 0.14);
+}
+
+body[data-theme="dark"] .calendar-controls button:hover,
+body[data-theme="dark"] .add-button:hover,
+body[data-theme="dark"] .resume-download:hover {
+  box-shadow: 0 7px 20px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(217, 145, 168, 0.10);
+}
+
+/* Mobile: reduce ambient movement and preserve comfortable tap targets. */
+@media (max-width: 650px) {
+  .dashboard-motto {
+    align-items: flex-start;
+    font-size: 12px !important;
+    line-height: 1.5;
+  }
+
+  .main-content::before {
+    animation-duration: 34s;
+    opacity: 0.7;
+  }
+
+  .stat-card,
+  .resume-card,
+  .settings-card,
+  .upcoming-item,
+  .calendar-detail-item,
+  .form-card,
+  .calendar-card,
+  .placeholder-card {
+    will-change: auto;
+  }
+}
+
+/* Accessibility: users requesting less motion get static, immediate UI. */
+@media (prefers-reduced-motion: reduce) {
+  .main-content::before,
+  .dashboard-page-transition,
+  .dashboard-motto,
+  .dashboard-motto span,
+  .stats-container > .stat-card,
+  .upcoming-list .upcoming-item,
+  .form-card,
+  .settings-card,
+  .settings-success,
+  .settings-error,
+  .calendar-card,
+  .calendar-event-markers .calendar-event,
+  .analytics-page .analytics-chart-bar,
+  .analytics-status-fill,
+  .notice-message,
+  .error-message {
+    animation: none !important;
+  }
+
+  .dashboard *,
+  .dashboard *::before,
+  .dashboard *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* =========================================================
+   CAREEROS — LIGHT THEME TEXT CONTRAST REFINEMENT
+   Keeps Sage & Vanilla colours; darkens text only for easier reading.
+   ========================================================= */
+body,
+body[data-theme="light"] {
+  --text-main: #293D30;
+  --text-body: #405443;
+  --text-muted: #566A59;
+  --analytics-ink: #293D30;
+  --analytics-muted: #566A59;
+  --analytics-text: #293D30;
+  --analytics-bar-label: #293D30;
+}
+
+body[data-theme="light"] .main-content,
+body:not([data-theme="dark"]) .main-content {
+  color: var(--text-body) !important;
+}
+
+body[data-theme="light"] .main-content header h1,
+body[data-theme="light"] .section-heading h2,
+body[data-theme="light"] .applications-section h2,
+body[data-theme="light"] .applications-header h2,
+body[data-theme="light"] .form-card h2,
+body[data-theme="light"] .calendar-month h2,
+body[data-theme="light"] .event-detail-main h3,
+body[data-theme="light"] .upcoming-item h3,
+body[data-theme="light"] .settings-page h2,
+body[data-theme="light"] .settings-card h3,
+body[data-theme="light"] .analytics-page h2,
+body[data-theme="light"] .analytics-page h3 {
+  color: var(--text-main) !important;
+}
+
+body[data-theme="light"] .main-content header p,
+body[data-theme="light"] .section-heading p,
+body[data-theme="light"] .applications-header p,
+body[data-theme="light"] .upcoming-item p,
+body[data-theme="light"] .upcoming-date span,
+body[data-theme="light"] .calendar-month p,
+body[data-theme="light"] .calendar-legend,
+body[data-theme="light"] .calendar-weekdays > div,
+body[data-theme="light"] .selected-date-header p,
+body[data-theme="light"] .event-detail-main p,
+body[data-theme="light"] .settings-page p,
+body[data-theme="light"] .analytics-page p,
+body[data-theme="light"] .loading-message {
+  color: var(--text-muted) !important;
+}
+
+body[data-theme="light"] .stat-card h3,
+body[data-theme="light"] .applications-section th,
+body[data-theme="light"] .applications-section td,
+body[data-theme="light"] .form-card label,
+body[data-theme="light"] .settings-field label,
+body[data-theme="light"] .settings-account-row,
+body[data-theme="light"] .settings-preference,
+body[data-theme="light"] .analytics-page table,
+body[data-theme="light"] .analytics-page .analytics-chart-label,
+body[data-theme="light"] .analytics-page .analytics-chart-count {
+  color: var(--text-body) !important;
+}
+
+body[data-theme="light"] .stat-card p,
+body[data-theme="light"] .analytics-page strong,
+body[data-theme="light"] .analytics-page .analytics-chart-label {
+  color: var(--text-main) !important;
+}
+
+body[data-theme="light"] .main-content input::placeholder,
+body[data-theme="light"] .main-content textarea::placeholder {
+  color: #657768 !important;
+  opacity: 1;
+}
+
+body[data-theme="light"] .dashboard-motto {
+  color: #4C634E !important;
+}
+
+/* =========================================================
+   CAREEROS — FINAL CAREER BACKGROUNDS
+   Light: Mint Progress — sage / vanilla, upward career path.
+   Dark: Rose Galaxy — mocha / plum, rose progress lights.
+   The artwork spans the full workspace and stays behind content.
+========================================================= */
+
+.dashboard {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  background: var(--page-bg) !important;
+}
+
+.sidebar {
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+}
+
+.main-content {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  min-height: 100vh;
+  overflow: visible;
+  background: transparent !important;
+}
+
+/* The full workspace receives the career-inspired background. */
+.main-content::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-repeat: no-repeat, no-repeat, no-repeat;
+  background-size: 100% 100%, 150% 150%, 100% 100%;
+  transform-origin: center;
+  will-change: background-position, filter;
+  animation: careerosMintAtmosphere 32s ease-in-out infinite alternate;
+}
+
+body[data-theme="light"] .main-content::before,
+body:not([data-theme="dark"]) .main-content::before {
+  background-image:
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201600%201200%22%20width%3D%221600%22%20height%3D%221200%22%3E%0A%3Cdefs%3E%0A%20%20%3ClinearGradient%20id%3D%22mintLine%22%20x1%3D%220%22%20y1%3D%221%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20stop-color%3D%22%238EB58A%22%20stop-opacity%3D%22.10%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23719B72%22%20stop-opacity%3D%22.34%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23527F5B%22%20stop-opacity%3D%22.42%22%2F%3E%3C%2FlinearGradient%3E%0A%20%20%3ClinearGradient%20id%3D%22mintBars%22%20x1%3D%220%22%20y1%3D%221%22%20x2%3D%220%22%20y2%3D%220%22%3E%3Cstop%20stop-color%3D%22%239EBD91%22%20stop-opacity%3D%22.025%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%236E9B70%22%20stop-opacity%3D%22.18%22%2F%3E%3C%2FlinearGradient%3E%0A%20%20%3ClinearGradient%20id%3D%22mintWash%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23DCEACF%22%20stop-opacity%3D%22.20%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23F7F4E8%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%0A%3C%2Fdefs%3E%0A%3Cpath%20d%3D%22M0%20790%20C210%20720%20350%20860%20565%20820%20S880%20665%201060%20700%20S1370%20620%201600%20420%22%20fill%3D%22none%22%20stroke%3D%22%239DBB8B%22%20stroke-width%3D%222.1%22%20opacity%3D%22.18%22%2F%3E%0A%3Cpath%20d%3D%22M0%20860%20C230%20780%20390%20930%20600%20885%20S930%20730%201100%20770%20S1390%20690%201600%20500%22%20fill%3D%22none%22%20stroke%3D%22%238EAF82%22%20stroke-width%3D%221.6%22%20opacity%3D%22.16%22%2F%3E%0A%3Cpath%20d%3D%22M0%201030%20C220%20925%20360%201080%20570%201040%20S900%20875%201080%20930%20S1390%20860%201600%20700%22%20fill%3D%22none%22%20stroke%3D%22%23A8C59A%22%20stroke-width%3D%222%22%20opacity%3D%22.22%22%2F%3E%0A%3Cpath%20d%3D%22M690%20850%20C835%20830%20930%20745%201050%20690%20S1280%20555%201510%20315%22%20fill%3D%22none%22%20stroke%3D%22url%28%23mintLine%29%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M1480%20324%20L1512%20312%20L1505%20348%22%20fill%3D%22none%22%20stroke%3D%22%236C966A%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20opacity%3D%22.42%22%2F%3E%0A%3Cg%20fill%3D%22url%28%23mintBars%29%22%3E%0A%20%20%3Crect%20x%3D%221015%22%20y%3D%22790%22%20width%3D%2266%22%20height%3D%22118%22%20rx%3D%2213%22%2F%3E%3Crect%20x%3D%221115%22%20y%3D%22730%22%20width%3D%2266%22%20height%3D%22178%22%20rx%3D%2213%22%2F%3E%3Crect%20x%3D%221215%22%20y%3D%22654%22%20width%3D%2266%22%20height%3D%22254%22%20rx%3D%2213%22%2F%3E%3Crect%20x%3D%221315%22%20y%3D%22552%22%20width%3D%2266%22%20height%3D%22356%22%20rx%3D%2213%22%2F%3E%3Crect%20x%3D%221415%22%20y%3D%22430%22%20width%3D%2266%22%20height%3D%22478%22%20rx%3D%2213%22%2F%3E%0A%3C%2Fg%3E%0A%3Cg%20fill%3D%22%2380A77A%22%20opacity%3D%22.34%22%3E%3Ccircle%20cx%3D%22850%22%20cy%3D%22820%22%20r%3D%228%22%2F%3E%3Ccircle%20cx%3D%221050%22%20cy%3D%22690%22%20r%3D%228%22%2F%3E%3Ccircle%20cx%3D%221180%22%20cy%3D%22620%22%20r%3D%228%22%2F%3E%3Ccircle%20cx%3D%221320%22%20cy%3D%22548%22%20r%3D%228%22%2F%3E%3Ccircle%20cx%3D%221510%22%20cy%3D%22315%22%20r%3D%229%22%2F%3E%3C%2Fg%3E%0A%3Cg%20fill%3D%22%238CA982%22%20opacity%3D%22.30%22%3E%3Cpath%20d%3D%22M260%20315%20l8%2019%2019%208%20-19%208%20-8%2019%20-8%20-19%20-19%20-8%2019%20-8z%22%2F%3E%3Cpath%20d%3D%22M1370%20190%20l6%2014%2014%206%20-14%206%20-6%2014%20-6%20-14%20-14%20-6%2014%20-6z%22%2F%3E%3Ccircle%20cx%3D%22970%22%20cy%3D%22260%22%20r%3D%224%22%2F%3E%3Ccircle%20cx%3D%221140%22%20cy%3D%22360%22%20r%3D%225%22%2F%3E%3C%2Fg%3E%0A%3Cpath%20d%3D%22M-60%201120%20C220%201005%20390%201145%20620%201100%20S960%201000%201190%201055%20S1470%201015%201660%20900%22%20fill%3D%22none%22%20stroke%3D%22%239FBA91%22%20stroke-width%3D%222%22%20opacity%3D%22.15%22%2F%3E%0A%3C%2Fsvg%3E"),
+    radial-gradient(ellipse at 78% 18%, rgba(166, 201, 145, 0.30), transparent 34%),
+    linear-gradient(135deg, #F4F6EA 0%, #F8F7EE 44%, #EAF1E2 100%);
+  background-position: center top, 82% 12%, center;
+}
+
+body[data-theme="dark"] .main-content::before {
+  background-image:
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201600%201200%22%20width%3D%221600%22%20height%3D%221200%22%3E%0A%3Cdefs%3E%0A%20%20%3ClinearGradient%20id%3D%22roseLine%22%20x1%3D%220%22%20y1%3D%221%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20stop-color%3D%22%23B96C86%22%20stop-opacity%3D%22.12%22%2F%3E%3Cstop%20offset%3D%22.52%22%20stop-color%3D%22%23D98BA5%22%20stop-opacity%3D%22.52%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23F0AFC1%22%20stop-opacity%3D%22.72%22%2F%3E%3C%2FlinearGradient%3E%0A%20%20%3ClinearGradient%20id%3D%22roseBars%22%20x1%3D%220%22%20y1%3D%221%22%20x2%3D%220%22%20y2%3D%220%22%3E%3Cstop%20stop-color%3D%22%239A526C%22%20stop-opacity%3D%22.035%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23E08AA7%22%20stop-opacity%3D%22.28%22%2F%3E%3C%2FlinearGradient%3E%0A%20%20%3CradialGradient%20id%3D%22roseGlow%22%3E%3Cstop%20stop-color%3D%22%23D77E9D%22%20stop-opacity%3D%22.25%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23D77E9D%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%0A%3C%2Fdefs%3E%0A%3Cellipse%20cx%3D%221330%22%20cy%3D%22300%22%20rx%3D%22430%22%20ry%3D%22300%22%20fill%3D%22url%28%23roseGlow%29%22%2F%3E%0A%3Cpath%20d%3D%22M-40%20770%20C200%20690%20340%20860%20560%20800%20S900%20660%201090%20710%20S1390%20610%201640%20405%22%20fill%3D%22none%22%20stroke%3D%22%23B86C86%22%20stroke-width%3D%222%22%20opacity%3D%22.24%22%2F%3E%0A%3Cpath%20d%3D%22M-40%20860%20C210%20770%20385%20940%20600%20885%20S930%20740%201120%20785%20S1410%20690%201640%20505%22%20fill%3D%22none%22%20stroke%3D%22%23D68BA3%22%20stroke-width%3D%222.3%22%20opacity%3D%22.24%22%2F%3E%0A%3Cpath%20d%3D%22M700%20850%20C845%20830%20930%20745%201050%20690%20S1280%20555%201510%20315%22%20fill%3D%22none%22%20stroke%3D%22url%28%23roseLine%29%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M1480%20324%20L1512%20312%20L1505%20348%22%20fill%3D%22none%22%20stroke%3D%22%23E5A0B5%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20opacity%3D%22.65%22%2F%3E%0A%3Cg%20fill%3D%22url%28%23roseBars%29%22%3E%0A%20%20%3Crect%20x%3D%221015%22%20y%3D%22790%22%20width%3D%2266%22%20height%3D%22118%22%20rx%3D%2213%22%2F%3E%3Crect%20x%3D%221115%22%20y%3D%22730%22%20width%3D%2266%22%20height%3D%22178%22%20rx%3D%2213%22%2F%3E%3Crect%20x%3D%221215%22%20y%3D%22654%22%20width%3D%2266%22%20height%3D%22254%22%20rx%3D%2213%22%2F%3E%3Crect%20x%3D%221315%22%20y%3D%22552%22%20width%3D%2266%22%20height%3D%22356%22%20rx%3D%2213%22%2F%3E%3Crect%20x%3D%221415%22%20y%3D%22430%22%20width%3D%2266%22%20height%3D%22478%22%20rx%3D%2213%22%2F%3E%0A%3C%2Fg%3E%0A%3Cg%20fill%3D%22%23E7A0B7%22%20opacity%3D%22.66%22%3E%3Ccircle%20cx%3D%22850%22%20cy%3D%22820%22%20r%3D%227%22%2F%3E%3Ccircle%20cx%3D%221050%22%20cy%3D%22690%22%20r%3D%228%22%2F%3E%3Ccircle%20cx%3D%221180%22%20cy%3D%22620%22%20r%3D%227%22%2F%3E%3Ccircle%20cx%3D%221320%22%20cy%3D%22548%22%20r%3D%227%22%2F%3E%3Ccircle%20cx%3D%221510%22%20cy%3D%22315%22%20r%3D%229%22%2F%3E%3C%2Fg%3E%0A%3Cg%20fill%3D%22%23F1B7C8%22%20opacity%3D%22.68%22%3E%3Cpath%20d%3D%22M260%20315%20l8%2019%2019%208%20-19%208%20-8%2019%20-8%20-19%20-19%20-8%2019%20-8z%22%2F%3E%3Cpath%20d%3D%22M1370%20190%20l6%2014%2014%206%20-14%206%20-6%2014%20-6%20-14%20-14%20-6%2014%20-6z%22%2F%3E%3Ccircle%20cx%3D%22970%22%20cy%3D%22260%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%221140%22%20cy%3D%22360%22%20r%3D%224%22%2F%3E%3Ccircle%20cx%3D%221460%22%20cy%3D%22650%22%20r%3D%223%22%2F%3E%3C%2Fg%3E%0A%3Cellipse%20cx%3D%22350%22%20cy%3D%221090%22%20rx%3D%22570%22%20ry%3D%22170%22%20fill%3D%22%239B5670%22%20opacity%3D%22.045%22%2F%3E%0A%3Cpath%20d%3D%22M-60%201120%20C220%201005%20390%201145%20620%201100%20S960%201000%201190%201055%20S1470%201015%201660%20900%22%20fill%3D%22none%22%20stroke%3D%22%23D68BA3%22%20stroke-width%3D%222.2%22%20opacity%3D%22.22%22%2F%3E%0A%3C%2Fsvg%3E"),
+    radial-gradient(ellipse at 82% 18%, rgba(199, 104, 139, 0.25), transparent 36%),
+    linear-gradient(135deg, #21171D 0%, #2A1D25 48%, #34212C 100%);
+  background-position: center top, 82% 12%, center;
+  animation-name: careerosRoseGalaxyDrift;
+}
+
+/* A very soft moving highlight travels through the background only. */
+.main-content::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.12;
+  background: linear-gradient(112deg, transparent 0%, rgba(255,255,255,0.22) 47%, transparent 59%);
+  background-size: 240% 100%;
+  background-position: 120% 0;
+  animation: careerosBackgroundLightPass 28s ease-in-out infinite;
+}
+
+body[data-theme="dark"] .main-content::after {
+  opacity: 0.15;
+  background-image: linear-gradient(112deg, transparent 0%, rgba(237, 145, 174, 0.25) 47%, transparent 59%);
+}
+
+.main-content > * {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes careerosMintAtmosphere {
+  0% { background-position: center top, 78% 8%, center; filter: saturate(0.98); }
+  100% { background-position: center 1.2%, 88% 18%, center; filter: saturate(1.08); }
+}
+
+@keyframes careerosRoseGalaxyDrift {
+  0% { background-position: center top, 84% 10%, center; filter: saturate(0.98); }
+  100% { background-position: center 1.2%, 72% 20%, center; filter: saturate(1.12); }
+}
+
+@keyframes careerosBackgroundLightPass {
+  0%, 18% { background-position: 120% 0; opacity: 0.04; }
+  52% { opacity: 0.16; }
+  82%, 100% { background-position: -120% 0; opacity: 0.04; }
+}
+
+/* Motivational quote: one changing line beneath the dashboard welcome. */
+.dashboard-quote {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: fit-content;
+  max-width: min(760px, 100%);
+  margin: 12px 0 0 !important;
+  padding: 4px 0 4px 11px;
+  border-left: 2px solid #779C70;
+  border-radius: 0;
+  background: transparent;
+  color: #36523B !important;
+  animation: careerosQuoteEnter 520ms ease both;
+}
+
+.dashboard-quote p {
+  margin: 0 !important;
+  color: inherit !important;
+  font-size: 13px !important;
+  font-weight: 650;
+  line-height: 1.55;
+  animation: careerosQuoteTextIn 560ms ease both;
+}
+
+body[data-theme="light"] .dashboard-quote p {
+  color: #36523B !important;
+}
+
+body[data-theme="dark"] .dashboard-quote p {
+  color: #F0DDE3 !important;
+}
+
+.dashboard-quote-symbol {
+  flex: 0 0 auto;
+  color: #648D63;
+  font-size: 14px;
+  animation: careerosQuoteSparkle 4s ease-in-out infinite;
+}
+
+body[data-theme="dark"] .dashboard-quote {
+  border-left-color: #D98BA5;
+  color: #F0DDE3 !important;
+}
+
+body[data-theme="dark"] .dashboard-quote-symbol {
+  color: #E6A1B6;
+}
+
+@keyframes careerosQuoteEnter {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes careerosQuoteTextIn {
+  from { opacity: 0; transform: translateX(7px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes careerosQuoteSparkle {
+  0%, 100% { transform: scale(1); opacity: 0.75; }
+  50% { transform: scale(1.18); opacity: 1; }
+}
+
+/* Keep cards, tables and forms crisp above the animated background. */
+.stat-card,
+.applications-section,
+.form-card,
+.placeholder-card,
+.calendar-card,
+.resume-card,
+.settings-card,
+.analytics-card,
+.chart-card {
+  position: relative;
+  z-index: 1;
+}
+
+/* Improve light-mode contrast without changing the Sage & Vanilla palette. */
+body[data-theme="light"] {
+  --text-main: #293F30;
+  --text-body: #3D5543;
+  --text-muted: #596F5D;
+}
+
+body[data-theme="light"] .main-content header h1,
+body[data-theme="light"] .section-heading h2,
+body[data-theme="light"] .applications-section h2,
+body[data-theme="light"] .applications-section th,
+body[data-theme="light"] .applications-section td,
+body[data-theme="light"] .stat-card h3,
+body[data-theme="light"] .stat-card p {
+  color: var(--text-main) !important;
+}
+
+@media (max-width: 700px) {
+  .main-content::before {
+    background-size: 150% 100%, 170% 150%, 100% 100%;
+    background-position: 55% top, 78% 10%, center;
+  }
+
+  .dashboard-quote {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .main-content::before,
+  .main-content::after,
+  .dashboard-quote,
+  .dashboard-quote p,
+  .dashboard-quote-symbol {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* =========================================================
+   CAREEROS — PEACH, BLUSH & LAVENDER LIGHT THEME
+   Full-workspace abstract career-growth background.
+   Keeps all dashboard content above the artwork.
+   ========================================================= */
+
+body[data-theme="light"] {
+  --page-bg: #FBF5F2;
+  --surface: #FFFCFA;
+  --surface-soft: #F5EAF0;
+  --surface-hover: #F1E3EC;
+  --text-main: #3B3043;
+  --text-body: #514456;
+  --text-muted: #6B5B70;
+  --border: #EADBE5;
+  --border-strong: #DCC7D9;
+  --input-bg: #FFFAF8;
+  --shadow: 0 6px 22px rgba(91, 62, 89, 0.075);
+  --primary: #C5A5D7;
+  --primary-strong: #8F6EA9;
+  --secondary: #A889C3;
+  --accent: #E8B6A9;
+  --highlight: #F2D5B5;
+  color-scheme: light;
+}
+
+body[data-theme="light"] .dashboard {
+  background: #FBF5F2 !important;
+  color: #514456 !important;
+}
+
+body[data-theme="light"] .main-content {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(130deg, #FFF9F3 0%, #F9F0F1 48%, #F0EAF8 100%) !important;
+  color: #514456 !important;
+}
+
+/* Full-page background: the geometric progress artwork is not a banner. */
+body[data-theme="light"] .main-content::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 0;
+  opacity: 1;
+  background-image:
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201600%201200%22%20width%3D%221600%22%20height%3D%221200%22%3E%0A%3Cdefs%3E%0A%20%20%3ClinearGradient%20id%3D%22peachWave%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23F8D8C9%22%20stop-opacity%3D%22.50%22%2F%3E%0A%20%20%20%20%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23E9DDF4%22%20stop-opacity%3D%22.42%22%2F%3E%0A%20%20%20%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23F5D6E0%22%20stop-opacity%3D%22.24%22%2F%3E%0A%20%20%3C%2FlinearGradient%3E%0A%20%20%3ClinearGradient%20id%3D%22lavenderBars%22%20x1%3D%220%22%20y1%3D%221%22%20x2%3D%220%22%20y2%3D%220%22%3E%0A%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23C9B7E8%22%20stop-opacity%3D%22.04%22%2F%3E%0A%20%20%20%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23B7A1DD%22%20stop-opacity%3D%22.25%22%2F%3E%0A%20%20%3C%2FlinearGradient%3E%0A%20%20%3ClinearGradient%20id%3D%22peachBars%22%20x1%3D%220%22%20y1%3D%221%22%20x2%3D%220%22%20y2%3D%220%22%3E%0A%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23F1C8B6%22%20stop-opacity%3D%22.04%22%2F%3E%0A%20%20%20%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23E9B59F%22%20stop-opacity%3D%22.24%22%2F%3E%0A%20%20%3C%2FlinearGradient%3E%0A%20%20%3ClinearGradient%20id%3D%22progressLine%22%20x1%3D%220%22%20y1%3D%221%22%20x2%3D%221%22%20y2%3D%220%22%3E%0A%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23E4B5B5%22%20stop-opacity%3D%22.08%22%2F%3E%0A%20%20%20%20%3Cstop%20offset%3D%22.48%22%20stop-color%3D%22%23C99BCB%22%20stop-opacity%3D%22.54%22%2F%3E%0A%20%20%20%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23A58ACD%22%20stop-opacity%3D%22.68%22%2F%3E%0A%20%20%3C%2FlinearGradient%3E%0A%20%20%3CradialGradient%20id%3D%22peachGlow%22%3E%3Cstop%20stop-color%3D%22%23F5CDBD%22%20stop-opacity%3D%22.42%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23F5CDBD%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%0A%20%20%3CradialGradient%20id%3D%22lavenderGlow%22%3E%3Cstop%20stop-color%3D%22%23CDBBEA%22%20stop-opacity%3D%22.33%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23CDBBEA%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%0A%3C%2Fdefs%3E%0A%3C%21--%20Soft%2C%20oversized%20colour%20fields%20stay%20at%20the%20edges%20to%20leave%20content%20clear.%20--%3E%0A%3Cellipse%20cx%3D%22180%22%20cy%3D%22160%22%20rx%3D%22480%22%20ry%3D%22300%22%20fill%3D%22url%28%23peachGlow%29%22%2F%3E%0A%3Cellipse%20cx%3D%221420%22%20cy%3D%22220%22%20rx%3D%22420%22%20ry%3D%22310%22%20fill%3D%22url%28%23lavenderGlow%29%22%2F%3E%0A%3Cellipse%20cx%3D%221180%22%20cy%3D%221080%22%20rx%3D%22650%22%20ry%3D%22260%22%20fill%3D%22url%28%23peachGlow%29%22%2F%3E%0A%3C%21--%20Very%20light%20layered%20waves.%20--%3E%0A%3Cpath%20d%3D%22M-80%20190%20C180%2080%20360%20210%20575%20165%20S930%2080%201120%20155%20S1430%20215%201680%2095%20L1680%200%20L-80%200Z%22%20fill%3D%22url%28%23peachWave%29%22%20opacity%3D%22.56%22%2F%3E%0A%3Cpath%20d%3D%22M-90%20860%20C150%20740%20330%20900%20560%20840%20S940%20735%201150%20790%20S1450%20720%201680%20610%22%20fill%3D%22none%22%20stroke%3D%22%23E6C6D9%22%20stroke-width%3D%223%22%20opacity%3D%22.30%22%2F%3E%0A%3Cpath%20d%3D%22M-90%20930%20C160%20810%20340%20970%20570%20910%20S950%20800%201160%20860%20S1460%20790%201680%20680%22%20fill%3D%22none%22%20stroke%3D%22%23D9C9ED%22%20stroke-width%3D%222%22%20opacity%3D%22.27%22%2F%3E%0A%3Cpath%20d%3D%22M-80%201080%20C180%20960%20390%201110%20620%201055%20S980%20945%201190%201000%20S1480%20925%201680%20820%22%20fill%3D%22none%22%20stroke%3D%22%23EBC5C7%22%20stroke-width%3D%223%22%20opacity%3D%22.30%22%2F%3E%0A%3C%21--%20Stepped%20career%20pathway%20and%20ascending%20progress%20bars%20on%20the%20right.%20--%3E%0A%3Cg%20opacity%3D%22.72%22%3E%0A%20%20%3Cpath%20d%3D%22M770%20920%20H900%20V865%20H1010%20V805%20H1120%20V735%20H1230%20V655%20H1340%20V555%20H1450%20V455%20H1585%22%20fill%3D%22none%22%20stroke%3D%22%23D8B7D8%22%20stroke-width%3D%2222%22%20stroke-linejoin%3D%22round%22%20opacity%3D%22.28%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M770%20920%20H900%20V865%20H1010%20V805%20H1120%20V735%20H1230%20V655%20H1340%20V555%20H1450%20V455%20H1585%22%20fill%3D%22none%22%20stroke%3D%22%23C4ACDC%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%20opacity%3D%22.43%22%2F%3E%0A%20%20%3Crect%20x%3D%221035%22%20y%3D%22760%22%20width%3D%2266%22%20height%3D%22150%22%20rx%3D%2213%22%20fill%3D%22url%28%23peachBars%29%22%2F%3E%0A%20%20%3Crect%20x%3D%221130%22%20y%3D%22685%22%20width%3D%2266%22%20height%3D%22225%22%20rx%3D%2213%22%20fill%3D%22url%28%23lavenderBars%29%22%2F%3E%0A%20%20%3Crect%20x%3D%221225%22%20y%3D%22590%22%20width%3D%2266%22%20height%3D%22320%22%20rx%3D%2213%22%20fill%3D%22url%28%23peachBars%29%22%2F%3E%0A%20%20%3Crect%20x%3D%221320%22%20y%3D%22485%22%20width%3D%2266%22%20height%3D%22425%22%20rx%3D%2213%22%20fill%3D%22url%28%23lavenderBars%29%22%2F%3E%0A%20%20%3Crect%20x%3D%221415%22%20y%3D%22375%22%20width%3D%2266%22%20height%3D%22535%22%20rx%3D%2213%22%20fill%3D%22url%28%23peachBars%29%22%2F%3E%0A%3C%2Fg%3E%0A%3C%21--%20Main%20curved%20progress%20path%20with%20milestone%20points.%20--%3E%0A%3Cpath%20d%3D%22M410%20810%20C650%20800%20780%20760%20940%20675%20S1220%20540%201510%20285%22%20fill%3D%22none%22%20stroke%3D%22%23E8C5D9%22%20stroke-width%3D%2215%22%20opacity%3D%22.12%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M410%20810%20C650%20800%20780%20760%20940%20675%20S1220%20540%201510%20285%22%20fill%3D%22none%22%20stroke%3D%22url%28%23progressLine%29%22%20stroke-width%3D%225%22%20opacity%3D%22.72%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M1475%20297%20L1513%20282%20L1500%20322%22%20fill%3D%22none%22%20stroke%3D%22%23B59ACF%22%20stroke-width%3D%225%22%20opacity%3D%22.60%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Cg%20fill%3D%22%23FFFDF9%22%20stroke%3D%22%23D7B5D2%22%20stroke-width%3D%223%22%20opacity%3D%22.88%22%3E%0A%20%20%3Ccircle%20cx%3D%22650%22%20cy%3D%22790%22%20r%3D%229%22%2F%3E%3Ccircle%20cx%3D%22940%22%20cy%3D%22675%22%20r%3D%2210%22%2F%3E%3Ccircle%20cx%3D%221195%22%20cy%3D%22550%22%20r%3D%2210%22%2F%3E%3Ccircle%20cx%3D%221390%22%20cy%3D%22395%22%20r%3D%2211%22%2F%3E%0A%3C%2Fg%3E%0A%3C%21--%20A%20few%20soft%20geometric%20accents%2C%20never%20dense%20or%20text-like.%20--%3E%0A%3Cg%20fill%3D%22%23D2B9E6%22%20opacity%3D%22.32%22%3E%3Ccircle%20cx%3D%22285%22%20cy%3D%22420%22%20r%3D%227%22%2F%3E%3Ccircle%20cx%3D%22350%22%20cy%3D%22470%22%20r%3D%224%22%2F%3E%3Ccircle%20cx%3D%221010%22%20cy%3D%22270%22%20r%3D%225%22%2F%3E%3C%2Fg%3E%0A%3Cg%20fill%3D%22%23E9B9B0%22%20opacity%3D%22.34%22%3E%3Cpath%20d%3D%22M260%20310%20l8%2018%2018%208%20-18%208%20-8%2018%20-8%20-18%20-18%20-8%2018%20-8z%22%2F%3E%3Cpath%20d%3D%22M1290%20205%20l6%2014%2014%206%20-14%206%20-6%2014%20-6%20-14%20-14%20-6%2014%20-6z%22%2F%3E%3C%2Fg%3E%0A%3C%2Fsvg%3E"),
+    radial-gradient(ellipse at 8% 12%, rgba(250, 218, 198, 0.50), transparent 34%),
+    radial-gradient(ellipse at 88% 12%, rgba(216, 199, 238, 0.38), transparent 34%),
+    linear-gradient(130deg, #FFF9F3 0%, #F9F0F1 48%, #F0EAF8 100%);
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat;
+  background-size: 100% 100%, 75% 72%, 72% 74%, 100% 100%;
+  background-position: center center, 4% 8%, 96% 8%, center center;
+  animation: careerosPeachLavenderDrift 30s ease-in-out infinite alternate;
+  will-change: background-position, filter;
+}
+
+body[data-theme="light"] .main-content::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.13;
+  background: linear-gradient(112deg, transparent 0%, rgba(255,255,255,0.54) 46%, rgba(236,211,235,0.16) 53%, transparent 66%);
+  background-size: 230% 100%;
+  background-position: 120% 0;
+  animation: careerosPeachLightPass 26s ease-in-out infinite;
+}
+
+body[data-theme="light"] .main-content > * {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes careerosPeachLavenderDrift {
+  0% {
+    background-position: center center, 0% 8%, 100% 8%, center center;
+    filter: saturate(0.98) brightness(1);
+  }
+  100% {
+    background-position: center 1.5%, 8% 15%, 92% 15%, center center;
+    filter: saturate(1.07) brightness(1.012);
+  }
+}
+
+@keyframes careerosPeachLightPass {
+  0%, 18% { background-position: 120% 0; opacity: 0.035; }
+  52% { opacity: 0.14; }
+  82%, 100% { background-position: -120% 0; opacity: 0.035; }
+}
+
+/* Cream-tinted surfaces sit clearly above the colourful background. */
+body[data-theme="light"] .stat-card,
+body[data-theme="light"] .applications-section,
+body[data-theme="light"] .form-card,
+body[data-theme="light"] .placeholder-card,
+body[data-theme="light"] .calendar-card,
+body[data-theme="light"] .resume-card,
+body[data-theme="light"] .settings-card,
+body[data-theme="light"] .analytics-card,
+body[data-theme="light"] .chart-card,
+body[data-theme="light"] .upcoming-item,
+body[data-theme="light"] .calendar-detail-item {
+  background: rgba(255, 252, 250, 0.94) !important;
+  border: 1px solid rgba(174, 139, 174, 0.24) !important;
+  box-shadow: 0 8px 24px rgba(91, 62, 89, 0.075), 0 1px 2px rgba(91, 62, 89, 0.035) !important;
+  backdrop-filter: blur(9px);
+}
+
+body[data-theme="light"] .stat-card h3 { color: #66566A !important; }
+body[data-theme="light"] .stat-card p { color: #3B3043 !important; }
+body[data-theme="light"] .main-content header h1,
+body[data-theme="light"] .section-heading h2,
+body[data-theme="light"] .applications-section h2,
+body[data-theme="light"] .applications-header h2,
+body[data-theme="light"] .analytics-page h2,
+body[data-theme="light"] .analytics-page h3,
+body[data-theme="light"] .form-card h2 {
+  color: #3B3043 !important;
+}
+
+body[data-theme="light"] .main-content header p,
+body[data-theme="light"] .section-heading p,
+body[data-theme="light"] .applications-header p,
+body[data-theme="light"] .analytics-page p,
+body[data-theme="light"] .applications-section td {
+  color: #514456 !important;
+}
+
+body[data-theme="light"] .applications-section th { color: #493B50 !important; }
+body[data-theme="light"] .applications-section tbody tr:hover { background: rgba(238, 224, 239, 0.48) !important; }
+
+body[data-theme="light"] .dashboard-quote {
+  background: rgba(255, 252, 250, 0.70) !important;
+  border: 1px solid rgba(184, 145, 181, 0.23) !important;
+  border-left: 3px solid #B58AB8 !important;
+  border-radius: 10px !important;
+  padding: 8px 13px !important;
+  box-shadow: 0 4px 14px rgba(91, 62, 89, 0.05);
+}
+
+body[data-theme="light"] .dashboard-quote p { color: #55445A !important; }
+body[data-theme="light"] .dashboard-quote-symbol { color: #9873A5 !important; }
+
+/* The left navigation remains the existing deep-green CareerOS sidebar. */
+body[data-theme="light"] .sidebar {
+  background: #34483B !important;
+}
+
+@media (max-width: 900px) {
+  body[data-theme="light"] .main-content::before {
+    background-size: 150% 100%, 100% 72%, 100% 72%, 100% 100%;
+    background-position: 58% center, 0% 8%, 100% 8%, center center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-theme="light"] .main-content::before,
+  body[data-theme="light"] .main-content::after {
+    animation: none !important;
+    will-change: auto;
+  }
+}
+
+
+/* =========================================================
+   CAREEROS — PEACH/LAVENDER SIDEBAR + QUICK THEME SWITCH
+   ========================================================= */
+
+/* Match the light-mode sidebar to the peach, blush and lavender palette. */
+body[data-theme="light"] .sidebar {
+  background: linear-gradient(165deg, #59475F 0%, #69516D 54%, #765B78 100%) !important;
+  border-right: 1px solid rgba(190, 151, 186, 0.28) !important;
+  color: #FFF8FC !important;
+}
+
+body[data-theme="light"] .sidebar h2 {
+  color: #FFF8FC !important;
+}
+
+body[data-theme="light"] .sidebar nav button,
+body[data-theme="light"] .sidebar nav button:visited {
+  color: #F7ECF4 !important;
+}
+
+body[data-theme="light"] .sidebar nav button:hover {
+  background: rgba(244, 218, 237, 0.16) !important;
+  color: #FFFFFF !important;
+}
+
+body[data-theme="light"] .sidebar nav button.active {
+  background: rgba(239, 207, 229, 0.23) !important;
+  color: #FFFFFF !important;
+  box-shadow: inset 3px 0 0 #E7B9D0;
+}
+
+/* Visible theme switch beside the signed-in user and Logout controls. */
+.theme-switch-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 9px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface-soft);
+  color: var(--text-main);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 3px 10px rgba(65, 43, 65, 0.07);
+  transition: transform 180ms ease, background 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.theme-switch-button span {
+  font-size: 17px;
+  line-height: 1;
+}
+
+body[data-theme="light"] .theme-switch-button {
+  background: #F5E8F0;
+  border-color: #DFC9DA;
+  color: #5B435F;
+}
+
+body[data-theme="light"] .theme-switch-button:hover {
+  background: #EEDCE9;
+  border-color: #CDAFC9;
+  box-shadow: 0 6px 16px rgba(105, 75, 111, 0.14);
+}
+
+body[data-theme="dark"] .theme-switch-button {
+  background: #503944;
+  border-color: #805C6B;
+  color: #F7E8EE;
+}
+
+body[data-theme="dark"] .theme-switch-button:hover {
+  background: #624452;
+  border-color: #A16E82;
+  box-shadow: 0 6px 16px rgba(217, 145, 168, 0.15);
+}
+
+.theme-switch-button:hover {
+  transform: translateY(-1px);
+}
+
+.theme-switch-button:active {
+  transform: translateY(0);
+}
+
+.theme-switch-button:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+
+@media (max-width: 650px) {
+  .theme-switch-button {
+    min-height: 38px;
+    padding: 8px 11px;
+    font-size: 12px;
+  }
+}

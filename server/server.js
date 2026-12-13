@@ -4,13 +4,18 @@ const express = require('express')
 const cors = require('cors')
 const multer = require('multer')
 const path = require('path')
-const fs = require('fs')
 const crypto = require('crypto')
 const bcrypt = require('bcryptjs')
 const jwt = require('jsonwebtoken')
 
 const { PrismaClient } = require('./generated/prisma')
 const { PrismaPg } = require('@prisma/adapter-pg')
+const {
+  S3Client,
+  PutObjectCommand,
+  GetObjectCommand,
+  DeleteObjectCommand
+} = require('@aws-sdk/client-s3')
 
 // ========================================
 // DATABASE CONNECTION
@@ -21,6 +26,21 @@ const adapter = new PrismaPg({
 })
 
 const prisma = new PrismaClient({ adapter })
+// ========================================
+// NEON OBJECT STORAGE
+// ========================================
+
+const s3 = new S3Client({
+  region: process.env.AWS_REGION,
+  endpoint: process.env.AWS_ENDPOINT_URL_S3,
+  forcePathStyle: true,
+  credentials: {
+    accessKeyId: process.env.AWS_ACCESS_KEY_ID,
+    secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY
+  }
+})
+
+const RESUME_BUCKET = 'careeros-resumes'
 
 // ========================================
 // EXPRESS CONFIGURATION
@@ -36,30 +56,12 @@ app.use(express.json())
 // UPLOAD FOLDER
 // ========================================
 
-const uploadFolder = path.join(__dirname, 'uploads')
-
-if (!fs.existsSync(uploadFolder)) {
-  fs.mkdirSync(uploadFolder, { recursive: true })
-}
-
-// IMPORTANT:
-// Do not expose the uploads folder using express.static.
-// Resume downloads are now protected by authentication.
 
 // ========================================
 // FILE UPLOAD CONFIGURATION
 // ========================================
 
-const storage = multer.diskStorage({
-  destination: (req, file, callback) => {
-    callback(null, uploadFolder)
-  },
-
-  filename: (req, file, callback) => {
-    const extension = path.extname(file.originalname).toLowerCase()
-    callback(null, `${crypto.randomUUID()}${extension}`)
-  }
-})
+const storage = multer.memoryStorage()
 
 const allowedExtensions = ['.pdf', '.doc', '.docx']
 
@@ -103,16 +105,6 @@ function getId(id) {
   return parsedId
 }
 
-function deleteUploadedFile(filename) {
-  if (!filename) return
-
-  const safeFilename = path.basename(filename)
-  const filePath = path.join(uploadFolder, safeFilename)
-
-  if (fs.existsSync(filePath)) {
-    fs.unlinkSync(filePath)
-  }
-}
 
 function formatInterview(interview) {
   return {
@@ -1086,14 +1078,26 @@ app.post(
     const { title, version, targetRole, notes } = req.body
 
     if (!title || !version || !targetRole) {
-      deleteUploadedFile(req.file.filename)
-
       return res.status(400).json({
         message: 'Title, version and target role are required.'
       })
     }
 
+    const extension = path.extname(req.file.originalname).toLowerCase()
+    const objectKey = `resumes/${req.user.userId}/${crypto.randomUUID()}${extension}`
+
+    let createdResumeId = null
+
     try {
+      // Upload file to Neon Object Storage
+      await s3.send(new PutObjectCommand({
+        Bucket: RESUME_BUCKET,
+        Key: objectKey,
+        Body: req.file.buffer,
+        ContentType: req.file.mimetype
+      }))
+
+      // Save resume details in PostgreSQL
       const resume = await prisma.resume.create({
         data: {
           userId: req.user.userId,
@@ -1101,11 +1105,13 @@ app.post(
           version,
           targetRole,
           notes: notes || '',
-          fileName: req.file.filename,
+          fileName: objectKey,
           originalName: req.file.originalname,
           fileUrl: ''
         }
       })
+
+      createdResumeId = resume.id
 
       const updatedResume = await prisma.resume.update({
         where: {
@@ -1117,13 +1123,27 @@ app.post(
       })
 
       res.status(201).json(updatedResume)
+
     } catch (error) {
-      deleteUploadedFile(req.file.filename)
+      // Clean up if the database operation fails
+      if (createdResumeId !== null) {
+        await prisma.resume.deleteMany({
+          where: {
+            id: createdResumeId,
+            userId: req.user.userId
+          }
+        }).catch(() => {})
+      }
+
+      await s3.send(new DeleteObjectCommand({
+        Bucket: RESUME_BUCKET,
+        Key: objectKey
+      })).catch(() => {})
+
       throw error
     }
   })
 )
-
 // DOWNLOAD RESUME — AUTHENTICATED AND OWNER-ONLY
 
 app.get('/api/resumes/:id/download', asyncHandler(async (req, res) => {
@@ -1148,24 +1168,35 @@ app.get('/api/resumes/:id/download', asyncHandler(async (req, res) => {
     })
   }
 
-  const safeFilename = path.basename(resume.fileName)
-  const filePath = path.join(uploadFolder, safeFilename)
+  // Download newer resumes from Neon Object Storage
+  try {
+    const result = await s3.send(new GetObjectCommand({
+      Bucket: RESUME_BUCKET,
+      Key: resume.fileName
+    }))
 
-  if (!fs.existsSync(filePath)) {
-    return res.status(404).json({
-      message: 'Resume file not found.'
-    })
-  }
+    res.setHeader(
+      'Content-Type',
+      result.ContentType || 'application/octet-stream'
+    )
 
-  res.download(filePath, path.basename(resume.originalName), (error) => {
-    if (error && !res.headersSent) {
-      res.status(500).json({
-        message: 'Unable to download resume.'
+    res.setHeader(
+      'Content-Disposition',
+      `attachment; filename="${path.basename(resume.originalName).replace(/["\\]/g, '_')}"`
+    )
+
+    result.Body.pipe(res)
+
+  } catch (error) {
+    console.error('Resume download error:', error)
+
+    if (!res.headersSent) {
+      res.status(404).json({
+        message: 'Resume file not found in storage.'
       })
     }
-  })
+  }
 }))
-
 // UPDATE RESUME DETAILS
 
 app.put('/api/resumes/:id', asyncHandler(async (req, res) => {
@@ -1230,11 +1261,15 @@ app.delete('/api/resumes/:id', asyncHandler(async (req, res) => {
     })
   }
 
+  // Delete file from Neon Object Storage
+await s3.send(new DeleteObjectCommand({
+  Bucket: RESUME_BUCKET,
+  Key: resume.fileName
+}))
+
   await prisma.resume.delete({
     where: { id }
   })
-
-  deleteUploadedFile(resume.fileName)
 
   res.json({
     message: 'Resume deleted successfully.'
